@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: site_content/music_local_player
+title: 八音盒本地音乐播放器
+scope:
+    - source/js/music-local.js
+    - source/life/music/index.md
+    - source/life/music/playlist.json
+    - source/life/music/添加音频时的步骤.md
+    - source/life/music/audio/
+    - source/life/music/cover/
+source_files: []
+depends_on: []
+related_to: []

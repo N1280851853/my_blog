@@ -1,6 +1,6 @@
 schema_version: 1
 module_path: site_content
-title: Hexo 博客站点源码（source/）
+title: Hexo Fomalhaut 站点内容源
 scope:
     - source/
 source_files: []

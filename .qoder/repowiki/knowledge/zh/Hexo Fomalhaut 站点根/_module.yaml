@@ -1,6 +1,6 @@
 schema_version: 1
 module_path: ""
-title: Fomalhaut Hexo 博客站点根工程
+title: Hexo Fomalhaut 站点根
 scope:
     - README.md
     - _config.yml
