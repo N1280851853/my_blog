@@ -235,7 +235,8 @@ for (const resource of ['/css/site-inject.css', '/js/inject/beauty-boot.js', '/j
   test('configuration cache-busts palette injection resource: ' + resource, () => {
     const lines = config.split(/\r?\n/).filter(line => /^\s*-\s*</.test(line) && line.includes('"' + resource + '?'));
     assert.equal(lines.length, 1, 'exactly one active resource injection');
-    const version = resource === '/css/site-inject.css' || resource === '/js/modules/settings.js' ? '20261010-snow1' : '20261010-palette1';
+    const version = resource === '/js/modules/cursor.js' ? '20261205-nekonav1'
+      : resource === '/css/site-inject.css' || resource === '/js/modules/settings.js' ? '20261010-snow1' : '20261010-palette1';
     assert.ok(lines[0].includes('"' + resource + '?v=' + version + '"'), 'current release cache-bust matches');
   });
 }

@@ -65,6 +65,15 @@ if (document.body.clientWidth > 992) {
     return { ViewH: ViewH, DocH: DocH, ScrollTop: ScrollTop, S_V: S_V,
       Band_H: S_V > 0 ? Math.max(0, Math.min(100, ScrollTop / S_V * 100)) : 0 };
   }
+  // 顶栏不透明（常驻/回滚可见/无头图）时，吊绳从栏底起画，
+  // 否则绳子压在顶栏上会被看成导航栏里多出一条滚动条（用户实测反馈过）。
+  var NEKO_NAV_H = 60; // 主题 #nav 高度
+  function nekoNavOpaque() {
+    var header = document.querySelector('#page-header');
+    return !!header && !document.body.classList.contains('read-mode') &&
+      (header.classList.contains('nav-fixed') || header.classList.contains('nav-visible') ||
+        header.classList.contains('not-top-img'));
+  }
   function nekoElement() {
     if (!nekoState.cat || !nekoState.cat.isConnected) {
       nekoState.cat = document.querySelector('.neko');
@@ -132,7 +141,10 @@ if (document.body.clientWidth > 992) {
     var p = nekoState.pointer;
     var hover = !!(visible && rect && p && p.x >= rect.left && p.x <= rect.right && p.y >= rect.top && p.y <= rect.bottom);
     // 写阶段：静态样式只在插件初始化时写，滚动仅更新高度、位置和状态。
-    nekoStyle(nekoState.rope, 'height', height + 'px');
+    // 顶栏不透明时绳子上段让位给栏体：top 抬到栏底、高度相应缩短，绳尾仍对齐猫咪。
+    var ropeTop = nekoNavOpaque() ? NEKO_NAV_H : 0;
+    nekoStyle(nekoState.rope, 'top', ropeTop + 'px');
+    nekoStyle(nekoState.rope, 'height', Math.max(0, height - ropeTop) + 'px');
     nekoStyle(cat, 'top', top + 'px');
     show(info);
     nekoClass(cat, 'showMsg', visible && info.S_V > 0 && info.ScrollTop >= info.S_V - 1);
@@ -162,6 +174,18 @@ if (document.body.clientWidth > 992) {
     nekoState.observer = new ResizeObserver(function () { nekoQueue(true, true); });
     nekoState.observer.observe(document.body);
   }
+  // 顶栏 class 由主题节流 scroll handler 写入，可能晚于最后一次 scroll 事件；
+  // 监听 class 变化补一帧，保证吊绳起画位置与顶栏状态同步（pjax 换页后重绑）。
+  var nekoNavObserver = typeof MutationObserver !== 'undefined' ?
+    new MutationObserver(function () { nekoQueue(true, false); }) : null;
+  function nekoWatchNav() {
+    if (!nekoNavObserver) return;
+    nekoNavObserver.disconnect();
+    var header = document.querySelector('#page-header');
+    if (header) nekoNavObserver.observe(header, { attributes: true, attributeFilter: ['class'] });
+    nekoNavObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+  nekoWatchNav();
   // 猫咪不挡下方按钮；点击只有在下方没有控件时才回顶部。
   var nekoHitSelector = "a, button, input, select, textarea, label, summary, [onclick], [role='button'], [role='link'], #rightside, .search-mask, .search-dialog, #local-search, .neko, #myscoll";
   function nekoToTop() {
@@ -180,7 +204,9 @@ if (document.body.clientWidth > 992) {
   });
   (function ($) {
     $.fn.nekoScroll = function (option) {
-      var setting = $.extend({ top: '0', scroWidth: '6px', z_index: 9999, zoom: 0.9,
+      // 层级压在 #nav(90/91) 之下、正文之上：不透明顶栏能遮住挂件上段，
+      // 绳子/猫咪也不再拦截顶栏按钮的点击；猫咪比绳子高一层压住绳尾。
+      var setting = $.extend({ top: '0', scroWidth: '6px', z_index: 88, zoom: 0.9,
         borderRadius: '5px', right: '55.6px',
         nekoImg: 'https://bu.dusays.com/2022/07/20/62d812db74be9.png' }, option);
       if (!this.length) return this;
@@ -203,7 +229,7 @@ if (document.body.clientWidth > 992) {
         'border-radius': setting.borderRadius, right: setting.right,
         'background-image': '-webkit-linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.1) 75%, transparent 75%, transparent)',
         'background-size': 'contain' });
-      $(cat).css({ position: 'fixed', 'z-index': setting.z_index * 10,
+      $(cat).css({ position: 'fixed', 'z-index': setting.z_index + 1,
         right: setting.right, 'background-image': 'url(' + setting.nekoImg + ')' });
       this.off('click.nekoScroll').on('click.nekoScroll', nekoToTop);
       $(cat).off('click.nekoScroll').on('click.nekoScroll', nekoToTop);
@@ -218,6 +244,7 @@ if (document.body.clientWidth > 992) {
   });
   document.addEventListener('pjax:complete', function () {
     $('#myscoll').nekoScroll(nekoState.setting || {});
+    nekoWatchNav();
     nekoClockTick();
     nekoQueue(true, true);
   });

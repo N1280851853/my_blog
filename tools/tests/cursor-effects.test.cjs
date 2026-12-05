@@ -707,6 +707,30 @@ test('cat coalesces mouse+scroll bursts, uses latest coordinates and writes only
   assert.equal(cat.style.transform, undefined, 'original CSS translateX(50%) stays intact');
 });
 
+test('pendant layers stay below the fixed nav so the bar never shows a fake scrollbar', () => {
+  const e = setup({ cursors: false }); e.settle();
+  assert.equal(Number(e.rope.style.zIndex), 88);
+  assert.equal(Number(e.cat().style.zIndex), 89);
+});
+
+test('cat rope hangs below opaque nav and follows nav class flips', () => {
+  const e = setup({ cursors: false }); e.settle();
+  const header = e.body.appendChild(new e.Element('header')); header.id = 'page-header';
+  header.className = 'full_page';
+  e.window.emit('scroll'); e.settle();
+  assert.equal(e.rope.style.top, '0px');
+  assert.equal(e.rope.style.height, '450px');
+  header.className = 'full_page nav-fixed';
+  e.mutation([{ target: header, type: 'attributes', attributeName: 'class' }]); e.settle();
+  assert.equal(e.rope.style.top, '60px');
+  assert.equal(e.rope.style.height, '390px');
+  assert.equal(e.cat().style.top, '400px', 'cat keeps hanging at the rope end');
+  e.body.classList.add('read-mode');
+  e.mutation([{ target: e.body, type: 'attributes', attributeName: 'class' }]); e.settle();
+  assert.equal(e.rope.style.top, '0px', 'read-mode hides the nav, rope returns to viewport top');
+  assert.equal(e.rope.style.height, '450px');
+});
+
 test('cat keeps bottom clock, no-scroll boundary, resize, PJAX and click-through behavior', () => {
   const e = setup({ cursors: false }); e.settle();
   let cat = e.cat();
@@ -1004,7 +1028,7 @@ test('repeated effect toggles retain single nodes, once-bound listeners and at m
   }
   assert.equal(e.cat(), cat); assert.equal(e.cursor.scr, rules);
   assert.equal(e.cursor.layer, layer); assert.equal(e.cursor.cursor, cursor);
-  assert.equal(e.cursor.observer, observer); assert.equal(e.observers.length, 1);
+  assert.equal(e.cursor.observer, observer); assert.equal(e.observers.length, 2); // 指针失效观察器 + 顶栏层级同步观察器
   assert.deepEqual(listenerCounts(e), listeners);
   assert.equal(cat.events.get('click.nekoScroll').length, 1);
   assert.equal(e.rope.events.get('click.nekoScroll').length, 1);

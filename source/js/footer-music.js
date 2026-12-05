@@ -2,7 +2,7 @@
  * footer-music.js —— 页脚「猜你想看」右下角空位补一条「听点音乐」→ /life/music/（八音盒）
  *
  * 【为什么走注入，而不是改主题源码】
- *   「猜你想看」这批链接是硬编码在 themes/fomalhaut/layout/includes/footer.pug:14-31 的 pug 静态标签；
+ *   「猜你想看」这批链接是硬编码在 themes/fomalhaut/layout/includes/footer.pug:14-28 的 pug 静态标签；
  *   主题配置（themes/fomalhaut/_config.yml:406 的 footer:）只有 owner / custom_text / copyright，
  *   没有链接表；站点配置的 inject 通道也只有「注入到 <head> / body 末尾」，没有「注入进页脚内部」的位置。
  *   为了不动 themes/ 源码（用户 2026-10-01 定的规范），这里在运行期把这条链接补进去。
