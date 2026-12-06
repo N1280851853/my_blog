@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <title>用户态与内核态：三条入口与一条回路</title>
+  <rect width="760" height="470" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <text x="380" y="30" text-anchor="middle" font-size="17" font-weight="600" fill="#2C2C2A">用户态 ↔ 内核态：三条入口与一条回路</text>
+
+  <rect x="150" y="55" width="540" height="90" rx="12" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+  <text x="420" y="82" text-anchor="middle" font-size="14" font-weight="600" fill="#0C447C">用户态 · Ring 3（CPL=3）</text>
+  <text x="420" y="106" text-anchor="middle" font-size="12" fill="#185FA5">Java 程序 · JVM · glibc —— 只能访问自己被授权的内存</text>
+
+  <line x1="250" y1="148" x2="250" y2="222" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="262" y="166" font-size="13" font-weight="600" fill="#2C2C2A">系统调用</text>
+  <text x="262" y="184" font-size="12" fill="#5F5E5A">主动 · syscall 指令</text>
+  <text x="262" y="202" font-size="12" fill="#993C1D">往返 ≈ 100–300 ns</text>
+
+  <line x1="420" y1="148" x2="420" y2="222" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="432" y="166" font-size="13" font-weight="600" fill="#2C2C2A">中断</text>
+  <text x="432" y="184" font-size="12" fill="#5F5E5A">异步 · 时钟 / 网卡 / 磁盘</text>
+
+  <line x1="590" y1="148" x2="590" y2="222" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="602" y="166" font-size="13" font-weight="600" fill="#2C2C2A">异常</text>
+  <text x="602" y="184" font-size="12" fill="#5F5E5A">同步 · 缺页 / 除零</text>
+
+  <rect x="150" y="228" width="540" height="46" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+  <text x="420" y="251" text-anchor="middle" font-size="13" fill="#2C2C2A">内核入口汇编：swapgs → 切换内核栈 → 保存现场 pt_regs → 查表分发</text>
+
+  <rect x="150" y="298" width="540" height="90" rx="12" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+  <text x="420" y="325" text-anchor="middle" font-size="14" font-weight="600" fill="#712B13">内核态 · Ring 0（CPL=0）</text>
+  <text x="420" y="349" text-anchor="middle" font-size="12" fill="#993C1D">系统调用处理 · 设备驱动 · 调度器 —— 全权访问硬件</text>
+
+  <path d="M150 343 L120 343 L120 100 L150 100" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="380" y="418" text-anchor="middle" font-size="12" fill="#5F5E5A">sysret / iret 返回用户态（返回前可能先调度其他线程、投递信号）</text>
+  <text x="380" y="440" text-anchor="middle" font-size="12" fill="#993C1D">切换本身不贵；真正的开销：缓存污染 / 数据拷贝 / 阻塞引发的线程切换（≈ 1–5 μs）</text>
+</svg>

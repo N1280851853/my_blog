@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" width="760" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <title>一次 write 系统调用的完整旅程</title>
+  <rect width="760" height="660" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <text x="380" y="32" text-anchor="middle" font-size="17" font-weight="600" fill="#2C2C2A">一次 write 系统调用的完整旅程（x86-64 Linux）</text>
+
+  <line x1="380" y1="60" x2="380" y2="625" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="380" y="645" text-anchor="middle" font-size="11" fill="#888780">特权级边界（CPL 3 ⇄ 0）</text>
+
+  <rect x="90" y="58" width="240" height="34" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+  <text x="210" y="75" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#0C447C">用户态（CPL=3）</text>
+  <rect x="430" y="58" width="240" height="34" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+  <text x="550" y="75" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="#712B13">内核态（CPL=0）</text>
+
+  <circle cx="110" cy="120" r="11" fill="#185FA5"/>
+  <text x="110" y="120" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF">1</text>
+  <text x="130" y="120" dominant-baseline="central" font-size="12" fill="#2C2C2A">glibc 包装参数（rdi/rsi/rdx，rax=1）</text>
+
+  <line x1="110" y1="131" x2="110" y2="170" stroke="#5F5E5A" stroke-width="1.5"/>
+  <line x1="110" y1="170" x2="430" y2="170" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="270" y="152" text-anchor="middle" font-size="12" fill="#993C1D">2 · CPU 执行 syscall：RCX←返回地址，RIP←内核入口，CPL 3→0</text>
+
+  <circle cx="450" cy="220" r="11" fill="#993C1D"/>
+  <text x="450" y="220" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF">3</text>
+  <text x="470" y="220" dominant-baseline="central" font-size="12" fill="#2C2C2A">swapgs：GS 切到内核 per-CPU 区</text>
+  <line x1="450" y1="231" x2="450" y2="259" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <circle cx="450" cy="270" r="11" fill="#993C1D"/>
+  <text x="450" y="270" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF">4</text>
+  <text x="470" y="270" dominant-baseline="central" font-size="12" fill="#2C2C2A">换到内核栈，构造 pt_regs 存现场</text>
+  <line x1="450" y1="281" x2="450" y2="309" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <circle cx="450" cy="320" r="11" fill="#993C1D"/>
+  <text x="450" y="320" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF">5</text>
+  <text x="470" y="320" dominant-baseline="central" font-size="12" fill="#2C2C2A">KPTI：CR3 切到内核完整页表</text>
+  <line x1="450" y1="331" x2="450" y2="359" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <circle cx="450" cy="370" r="11" fill="#993C1D"/>
+  <text x="450" y="370" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF">6</text>
+  <text x="470" y="370" dominant-baseline="central" font-size="12" fill="#2C2C2A">查表 sys_call_table[rax] 分发</text>
+  <line x1="450" y1="381" x2="450" y2="409" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <circle cx="450" cy="420" r="11" fill="#993C1D"/>
+  <text x="450" y="420" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF">7</text>
+  <text x="470" y="420" dominant-baseline="central" font-size="12" fill="#2C2C2A">VFS → 文件系统 / 驱动 → 硬件</text>
+  <line x1="450" y1="431" x2="450" y2="459" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <circle cx="450" cy="470" r="11" fill="#993C1D"/>
+  <text x="450" y="470" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#FFFFFF">8</text>
+  <text x="470" y="470" dominant-baseline="central" font-size="12" fill="#2C2C2A">返回值写入 pt_regs 的 rax 槽位</text>
+
+  <line x1="450" y1="481" x2="450" y2="520" stroke="#5F5E5A" stroke-width="1.5"/>
+  <line x1="450" y1="520" x2="110" y2="520" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="280" y="502" text-anchor="middle" font-size="12" fill="#993C1D">9 · 恢复现场、KPTI 切回、sysretq 返回：CPL 0→3</text>
+
+  <line x1="110" y1="520" x2="110" y2="559" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="110" cy="570" r="11" fill="#185FA5"/>
+  <text x="110" y="570" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#FFFFFF">10</text>
+  <text x="130" y="570" dominant-baseline="central" font-size="12" fill="#2C2C2A">glibc 检查返回值，回到用户代码</text>
+</svg>

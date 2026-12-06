@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="arrS" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#475569"/>
+    </marker>
+    <marker id="arrSr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect width="940" height="430" fill="#FFFFFF"/>
+  <text x="30" y="38" font-size="19" font-weight="bold" fill="#1F2937">结构化输出：两条工作路径</text>
+  <text x="30" y="60" font-size="12" fill="#64748B">路径 A 默认提示词方式（所有模型可用）；路径 B 原生结构化输出（部分模型，2.0 新）</text>
+
+  <!-- 路径 A -->
+  <rect x="30" y="80" width="880" height="150" rx="10" fill="#F0F9E8" stroke="#6DB33F" stroke-width="1.5"/>
+  <rect x="45" y="93" width="330" height="26" rx="6" fill="#6DB33F"/>
+  <text x="210" y="111" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">路径 A：提示词方式（BeanOutputConverter）</text>
+
+  <rect x="45" y="130" width="130" height="82" rx="6" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="110" y="155" font-size="12" font-weight="bold" fill="#1F2937" text-anchor="middle">目标类型 T</text>
+  <text x="110" y="175" font-size="11" fill="#475569" text-anchor="middle">record / POJO</text>
+  <text x="110" y="193" font-size="11" fill="#475569" text-anchor="middle">.entity(T.class)</text>
+
+  <line x1="177" y1="171" x2="203" y2="171" stroke="#475569" stroke-width="2" marker-end="url(#arrS)"/>
+
+  <rect x="207" y="130" width="200" height="82" rx="6" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="307" y="152" font-size="12" font-weight="bold" fill="#1F2937" text-anchor="middle">getFormat()</text>
+  <text x="307" y="171" font-size="11" fill="#475569" text-anchor="middle">按 Java 类型生成</text>
+  <text x="307" y="188" font-size="11" fill="#475569" text-anchor="middle">JSON Schema 格式指令</text>
+
+  <line x1="409" y1="171" x2="435" y2="171" stroke="#475569" stroke-width="2" marker-end="url(#arrS)"/>
+
+  <rect x="439" y="130" width="160" height="82" rx="6" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="519" y="152" font-size="12" font-weight="bold" fill="#1F2937" text-anchor="middle">{format} 占位符</text>
+  <text x="519" y="171" font-size="11" fill="#475569" text-anchor="middle">格式指令拼接进</text>
+  <text x="519" y="188" font-size="11" fill="#475569" text-anchor="middle">用户提示词末尾</text>
+
+  <line x1="601" y1="171" x2="627" y2="171" stroke="#475569" stroke-width="2" marker-end="url(#arrS)"/>
+
+  <rect x="631" y="130" width="130" height="82" rx="6" fill="#1F2937"/>
+  <text x="696" y="162" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">模型生成</text>
+  <text x="696" y="183" font-size="11" fill="#CBD5E1" text-anchor="middle">JSON 文本</text>
+
+  <line x1="763" y1="171" x2="789" y2="171" stroke="#475569" stroke-width="2" marker-end="url(#arrS)"/>
+
+  <rect x="793" y="130" width="100" height="82" rx="6" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="843" y="155" font-size="12" font-weight="bold" fill="#1F2937" text-anchor="middle">convert()</text>
+  <text x="843" y="175" font-size="11" fill="#475569" text-anchor="middle">反序列化</text>
+  <text x="843" y="193" font-size="11" fill="#475569" text-anchor="middle">得到 T 实例</text>
+
+  <!-- 路径 B -->
+  <rect x="30" y="245" width="880" height="150" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="45" y="258" width="370" height="26" rx="6" fill="#2563EB"/>
+  <text x="230" y="276" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">路径 B：原生结构化输出（EntityParamSpec，2.0 新）</text>
+
+  <rect x="45" y="295" width="220" height="82" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="155" y="317" font-size="12" font-weight="bold" fill="#1F2937" text-anchor="middle">.entity(spec -> spec</text>
+  <text x="155" y="335" font-size="12" font-weight="bold" fill="#1F2937" text-anchor="middle">　.nativeSchema(T.class))</text>
+  <text x="155" y="358" font-size="11" fill="#475569" text-anchor="middle">Schema 随请求发给模型 API</text>
+
+  <line x1="267" y1="336" x2="293" y2="336" stroke="#475569" stroke-width="2" marker-end="url(#arrS)"/>
+
+  <rect x="297" y="295" width="230" height="82" rx="6" fill="#1F2937"/>
+  <text x="412" y="327" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">模型 API 原生约束</text>
+  <text x="412" y="348" font-size="11" fill="#CBD5E1" text-anchor="middle">输出被强制符合 Schema</text>
+
+  <line x1="529" y1="336" x2="555" y2="336" stroke="#475569" stroke-width="2" marker-end="url(#arrS)"/>
+
+  <rect x="559" y="295" width="200" height="82" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="659" y="317" font-size="12" font-weight="bold" fill="#1F2937" text-anchor="middle">validateSchema()</text>
+  <text x="659" y="336" font-size="11" fill="#475569" text-anchor="middle">校验失败自动重试</text>
+  <text x="659" y="356" font-size="11" fill="#475569" text-anchor="middle">（2.0 新增保障）</text>
+
+  <line x1="761" y1="336" x2="787" y2="336" stroke="#475569" stroke-width="2" marker-end="url(#arrS)"/>
+
+  <rect x="791" y="295" width="100" height="82" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="841" y="327" font-size="12" font-weight="bold" fill="#1F2937" text-anchor="middle">T 实例</text>
+  <text x="841" y="347" font-size="11" fill="#475569" text-anchor="middle">强约束输出</text>
+
+  <text x="470" y="415" font-size="12.5" fill="#334155" text-anchor="middle">选型：模型支持原生模式且要求高可靠走 B；模型不支持或动态结构走 A（详见 8.9 选型建议）</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="arrM1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="940" height="470" fill="#FFFFFF"/>
+  <text x="30" y="38" font-size="19" font-weight="bold" fill="#1F2937">模块化 RAG 四阶段流水线（RetrievalAugmentationAdvisor）</text>
+  <text x="30" y="60" font-size="12" fill="#64748B">每个阶段都是可替换的接口实现；只配一部分即为 Naive RAG，全部组装即为 Advanced RAG</text>
+
+  <!-- 输入 -->
+  <rect x="30" y="88" width="130" height="90" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="95" y="122" font-size="13" font-weight="bold" fill="#1F2937" text-anchor="middle">用户问题</text>
+  <text x="95" y="146" font-size="11" fill="#475569" text-anchor="middle">（含对话历史）</text>
+
+  <line x1="162" y1="133" x2="196" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#arrM1)"/>
+
+  <!-- 阶段一 -->
+  <rect x="200" y="80" width="175" height="110" rx="10" fill="#F0F9E8" stroke="#6DB33F" stroke-width="1.5"/>
+  <rect x="212" y="90" width="150" height="24" rx="6" fill="#6DB33F"/>
+  <text x="287" y="107" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">① Pre-Retrieval</text>
+  <text x="212" y="132" font-size="10.8" fill="#1F2937">QueryTransformer</text>
+  <text x="212" y="148" font-size="10.8" fill="#475569">　压缩 / 改写 / 翻译</text>
+  <text x="212" y="166" font-size="10.8" fill="#1F2937">QueryExpander</text>
+  <text x="212" y="180" font-size="10.8" fill="#475569">　MultiQuery 多路扩展</text>
+
+  <line x1="377" y1="133" x2="416" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#arrM1)"/>
+
+  <!-- 阶段二 -->
+  <rect x="420" y="80" width="175" height="110" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="432" y="90" width="140" height="24" rx="6" fill="#2563EB"/>
+  <text x="502" y="107" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">② Retrieval</text>
+  <text x="432" y="132" font-size="10.8" fill="#1F2937">DocumentRetriever</text>
+  <text x="432" y="148" font-size="10.8" fill="#475569">　向量检索 + 过滤</text>
+  <text x="432" y="166" font-size="10.8" fill="#1F2937">DocumentJoiner</text>
+  <text x="432" y="180" font-size="10.8" fill="#475569">　合并多查询结果</text>
+
+  <line x1="597" y1="133" x2="636" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#arrM1)"/>
+
+  <!-- 阶段三 -->
+  <rect x="640" y="80" width="175" height="110" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+  <rect x="652" y="90" width="140" height="24" rx="6" fill="#7C3AED"/>
+  <text x="722" y="107" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">③ Post-Retrieval</text>
+  <text x="652" y="132" font-size="10.8" fill="#1F2937">DocumentPostProcessor</text>
+  <text x="652" y="148" font-size="10.8" fill="#475569">　重排 / 去冗余 / 压缩</text>
+  <text x="652" y="172" font-size="10.8" fill="#475569">　缓解 lost-in-the-middle</text>
+  <text x="652" y="188" font-size="10.8" fill="#475569">　与上下文超限</text>
+
+  <line x1="817" y1="133" x2="856" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#arrM1)"/>
+
+  <!-- 阶段四 -->
+  <rect x="860" y="80" width="60" height="110" rx="10" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <text x="890" y="120" font-size="11.5" font-weight="bold" fill="#92400E" text-anchor="middle">④ Gen</text>
+  <text x="890" y="180" font-size="10.5" fill="#92400E" text-anchor="middle">见下方</text>
+
+  <!-- 生成阶段展开 -->
+  <rect x="640" y="235" width="280" height="120" rx="10" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="655" y="247" width="200" height="24" rx="6" fill="#D97706"/>
+  <text x="755" y="264" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">④ Generation（生成）</text>
+  <text x="655" y="290" font-size="11" fill="#1F2937">QueryAugmenter（ContextualQueryAugmenter）</text>
+  <text x="655" y="308" font-size="11" fill="#475569">　把检索内容 + 问题拼进最终 prompt</text>
+  <text x="655" y="326" font-size="11" fill="#475569">　allowEmptyContext 决定空结果行为</text>
+  <text x="655" y="344" font-size="11" fill="#1F2937">→ 交给 ChatModel 生成答案</text>
+  <line x1="890" y1="192" x2="890" y2="231" stroke="#475569" stroke-width="2" marker-end="url(#arrM1)"/>
+
+  <!-- 配置示例对比 -->
+  <rect x="30" y="235" width="570" height="120" rx="10" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="315" y="260" font-size="12.5" font-weight="bold" fill="#334155" text-anchor="middle">同一 Advisor，按需装配：</text>
+  <text x="50" y="286" font-size="11.5" fill="#1F2937">• Naive：只配 documentRetriever（等价 QuestionAnswerAdvisor）</text>
+  <text x="50" y="308" font-size="11.5" fill="#1F2937">• Advanced：加 queryTransformers（改写/扩展）+ documentPostProcessor</text>
+  <text x="50" y="330" font-size="11.5" fill="#475569">• 多路检索：QueryExpander 出多路查询，DocumentJoiner 合并，重复文档保留首次出现</text>
+
+  <rect x="30" y="385" width="880" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="470" y="411" font-size="12.5" fill="#334155" text-anchor="middle">与图 16-1 的关系：QuestionAnswerAdvisor 是这套流水线的"一步到位预设"；需要精细控制每个阶段时才换用 RetrievalAugmentationAdvisor</text>
+
+  <text x="470" y="452" font-size="12" fill="#64748B" text-anchor="middle">来源思想：Modular RAG 论文（arXiv:2407.21059）——把 RAG 系统拆成乐高式可重组构建块</text>
+</svg>

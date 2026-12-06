@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <rect width="920" height="560" fill="#FFFFFF"/>
+  <text x="30" y="38" font-size="19" font-weight="bold" fill="#1F2937">Spring AI 2.0 整体架构分层</text>
+  <text x="30" y="60" font-size="12" fill="#64748B">上层面向应用编排，中层抽象各类模型，底层承载知识数据；可观测性横向贯穿所有层</text>
+
+  <!-- 应用编排层 -->
+  <rect x="30" y="80" width="680" height="130" rx="10" fill="#F0F9E8" stroke="#6DB33F" stroke-width="1.5"/>
+  <rect x="50" y="95" width="180" height="28" rx="6" fill="#6DB33F"/>
+  <text x="140" y="114" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">应用编排层（第 7-12 章）</text>
+  <rect x="50" y="133" width="145" height="58" rx="6" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="122" y="157" font-size="12.5" font-weight="bold" fill="#1F2937" text-anchor="middle">ChatClient</text>
+  <text x="122" y="176" font-size="11" fill="#475569" text-anchor="middle">Fluent 高层 API</text>
+  <rect x="205" y="133" width="145" height="58" rx="6" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="277" y="157" font-size="12.5" font-weight="bold" fill="#1F2937" text-anchor="middle">Advisors</text>
+  <text x="277" y="176" font-size="11" fill="#475569" text-anchor="middle">记忆 / RAG / 安全</text>
+  <rect x="360" y="133" width="145" height="58" rx="6" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="432" y="157" font-size="12.5" font-weight="bold" fill="#1F2937" text-anchor="middle">Structured Output</text>
+  <text x="432" y="176" font-size="11" fill="#475569" text-anchor="middle">输出映射 POJO</text>
+  <rect x="515" y="133" width="175" height="58" rx="6" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="602" y="157" font-size="12.5" font-weight="bold" fill="#1F2937" text-anchor="middle">Tool Calling / MCP</text>
+  <text x="602" y="176" font-size="11" fill="#475569" text-anchor="middle">连接本地与远程工具</text>
+
+  <!-- 模型抽象层 -->
+  <rect x="30" y="225" width="680" height="130" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="50" y="240" width="180" height="28" rx="6" fill="#2563EB"/>
+  <text x="140" y="259" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">模型抽象层（第 5、13 章）</text>
+  <rect x="50" y="278" width="145" height="58" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="122" y="302" font-size="12.5" font-weight="bold" fill="#1F2937" text-anchor="middle">ChatModel</text>
+  <text x="122" y="321" font-size="11" fill="#475569" text-anchor="middle">对话（同步 + 流式）</text>
+  <rect x="205" y="278" width="145" height="58" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="277" y="302" font-size="12.5" font-weight="bold" fill="#1F2937" text-anchor="middle">EmbeddingModel</text>
+  <text x="277" y="321" font-size="11" fill="#475569" text-anchor="middle">文本转向量</text>
+  <rect x="360" y="278" width="145" height="58" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="432" y="302" font-size="12.5" font-weight="bold" fill="#1F2937" text-anchor="middle">ImageModel</text>
+  <text x="432" y="321" font-size="11" fill="#475569" text-anchor="middle">文生图</text>
+  <rect x="515" y="278" width="175" height="58" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="602" y="296" font-size="12.5" font-weight="bold" fill="#1F2937" text-anchor="middle">TranscriptionModel /</text>
+  <text x="602" y="313" font-size="12.5" font-weight="bold" fill="#1F2937" text-anchor="middle">TextToSpeechModel</text>
+  <text x="602" y="330" font-size="11" fill="#475569" text-anchor="middle">语音转写 / 文本转语音</text>
+
+  <!-- 数据层 -->
+  <rect x="30" y="370" width="680" height="120" rx="10" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="50" y="385" width="180" height="28" rx="6" fill="#D97706"/>
+  <text x="140" y="404" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">知识数据层（第 14-15 章）</text>
+  <rect x="50" y="423" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="150" y="445" font-size="12.5" font-weight="bold" fill="#1F2937" text-anchor="middle">VectorStore</text>
+  <text x="150" y="463" font-size="11" fill="#475569" text-anchor="middle">19+ 向量数据库统一 API</text>
+  <rect x="260" y="423" width="290" height="52" rx="6" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="405" y="445" font-size="12.5" font-weight="bold" fill="#1F2937" text-anchor="middle">ETL Pipeline</text>
+  <text x="405" y="463" font-size="11" fill="#475569" text-anchor="middle">DocumentReader → Transformer → Writer</text>
+
+  <!-- 可观测性侧栏 -->
+  <rect x="730" y="80" width="160" height="410" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="810" y="115" font-size="13.5" font-weight="bold" fill="#5B21B6" text-anchor="middle">横切能力</text>
+  <text x="810" y="160" font-size="12.5" fill="#1F2937" text-anchor="middle">Observability</text>
+  <text x="810" y="180" font-size="11" fill="#475569" text-anchor="middle">Micrometer / OTel</text>
+  <text x="810" y="216" font-size="12.5" fill="#1F2937" text-anchor="middle">Spring Boot</text>
+  <text x="810" y="236" font-size="11" fill="#475569" text-anchor="middle">自动配置 + Starter</text>
+  <text x="810" y="272" font-size="12.5" fill="#1F2937" text-anchor="middle">可移植性</text>
+  <text x="810" y="292" font-size="11" fill="#475569" text-anchor="middle">换供应商只改配置</text>
+  <text x="810" y="328" font-size="12.5" fill="#1F2937" text-anchor="middle">模型评估</text>
+  <text x="810" y="348" font-size="11" fill="#475569" text-anchor="middle"> Evaluating 响应质量</text>
+
+  <!-- 层间箭头 -->
+  <line x1="370" y1="210" x2="370" y2="223" stroke="#475569" stroke-width="2"/>
+  <path d="M365,221 L370,231 L375,221 z" fill="#475569"/>
+  <line x1="370" y1="355" x2="370" y2="368" stroke="#475569" stroke-width="2"/>
+  <path d="M365,366 L370,376 L375,366 z" fill="#475569"/>
+  <text x="382" y="226" font-size="11" fill="#475569">调用</text>
+  <text x="382" y="371" font-size="11" fill="#475569">读写</text>
+
+  <rect x="30" y="508" width="860" height="38" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="460" y="532" font-size="13" fill="#334155" text-anchor="middle">学习顺序建议：自下而上理解数据层 → 模型层 → 编排层；开发时则自上而下用 ChatClient 编排一切</text>
+</svg>

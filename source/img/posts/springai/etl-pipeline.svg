@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="arrE" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="940" height="400" fill="#FFFFFF"/>
+  <text x="30" y="38" font-size="19" font-weight="bold" fill="#1F2937">ETL Pipeline：原始文档到向量库的三段流水线</text>
+  <text x="30" y="60" font-size="12" fill="#64748B">三大接口均为 JDK 函数式接口扩展：Supplier / Function / Consumer，因此管道就是函数组合</text>
+
+  <!-- 原始文档 -->
+  <rect x="30" y="90" width="120" height="110" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="90" y="122" font-size="13" font-weight="bold" fill="#1F2937" text-anchor="middle">原始文档</text>
+  <text x="90" y="146" font-size="11" fill="#475569" text-anchor="middle">PDF / JSON / HTML</text>
+  <text x="90" y="164" font-size="11" fill="#475569" text-anchor="middle">Markdown / TXT</text>
+  <text x="90" y="182" font-size="11" fill="#475569" text-anchor="middle">(Spring Resource)</text>
+
+  <line x1="152" y1="145" x2="196" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#arrE)"/>
+
+  <!-- Reader -->
+  <rect x="200" y="80" width="200" height="130" rx="10" fill="#F0F9E8" stroke="#6DB33F" stroke-width="1.5"/>
+  <rect x="215" y="92" width="170" height="26" rx="6" fill="#6DB33F"/>
+  <text x="300" y="110" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">DocumentReader</text>
+  <text x="300" y="132" font-size="10.5" fill="#64748B" text-anchor="middle">extends Supplier&lt;List&lt;Document&gt;&gt;</text>
+  <text x="215" y="155" font-size="11" fill="#1F2937">• PagePdfDocumentReader 按页</text>
+  <text x="215" y="173" font-size="11" fill="#1F2937">• MarkdownDocumentReader</text>
+  <text x="215" y="191" font-size="11" fill="#1F2937">• JsonReader / TextReader / Jsoup</text>
+
+  <line x1="402" y1="145" x2="446" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#arrE)"/>
+  <text x="424" y="132" font-size="10.5" fill="#475569" text-anchor="middle">List&lt;Document&gt;</text>
+
+  <!-- Transformer -->
+  <rect x="450" y="80" width="220" height="130" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="465" y="92" width="190" height="26" rx="6" fill="#2563EB"/>
+  <text x="560" y="110" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">DocumentTransformer</text>
+  <text x="560" y="132" font-size="10.5" fill="#64748B" text-anchor="middle">extends Function&lt;List&lt;Document&gt;, List&lt;Document&gt;&gt;</text>
+  <text x="465" y="155" font-size="11" fill="#1F2937">• TokenTextSplitter 分块</text>
+  <text x="465" y="173" font-size="11" fill="#1F2937">• ContentFormatTransformer</text>
+  <text x="465" y="191" font-size="11" fill="#1F2937">• MetadataEnricher / 过滤清洗</text>
+
+  <line x1="672" y1="145" x2="716" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#arrE)"/>
+  <text x="694" y="132" font-size="10.5" fill="#475569" text-anchor="middle">切块后</text>
+
+  <!-- Writer -->
+  <rect x="720" y="80" width="190" height="130" rx="10" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="735" y="92" width="160" height="26" rx="6" fill="#D97706"/>
+  <text x="815" y="110" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">DocumentWriter</text>
+  <text x="815" y="132" font-size="10.5" fill="#64748B" text-anchor="middle">extends Consumer&lt;List&lt;Document&gt;&gt;</text>
+  <text x="735" y="155" font-size="11" fill="#1F2937">• VectorStore（自动调</text>
+  <text x="735" y="173" font-size="11" fill="#1F2937">　EmbeddingModel 向量化）</text>
+  <text x="735" y="191" font-size="11" fill="#1F2937">• 或任意自定义输出</text>
+
+  <!-- Document 结构 -->
+  <rect x="200" y="240" width="470" height="90" rx="10" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="435" y="264" font-size="12.5" font-weight="bold" fill="#334155" text-anchor="middle">管道中的通用载体：Document</text>
+  <text x="240" y="288" font-size="11.5" fill="#475569">• id：唯一标识（用于更新/删除）</text>
+  <text x="440" y="288" font-size="11.5" fill="#475569">• content：文本内容</text>
+  <text x="240" y="310" font-size="11.5" fill="#475569">• metadata：来源/页码/自定义键（支撑过滤检索）</text>
+  <text x="440" y="310" font-size="11.5" fill="#475569">• score：查询命中的相似度（检索时填充）</text>
+  <line x1="435" y1="238" x2="435" y2="212" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- 代码等价写法 -->
+  <rect x="30" y="345" width="880" height="42" rx="8" fill="#F5F3FF" stroke="#7C3AED"/>
+  <text x="470" y="371" font-size="12.5" fill="#4C1D95" text-anchor="middle">函数式风格：vectorStore.accept(tokenTextSplitter.apply(pdfReader.get()))　≈　领域语义：vectorStore.write(tokenTextSplitter.split(pdfReader.read()))</text>
+</svg>

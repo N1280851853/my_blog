@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="arrV" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="920" height="480" fill="#FFFFFF"/>
+  <text x="30" y="38" font-size="19" font-weight="bold" fill="#1F2937">语义嵌入空间：向量如何承载"含义"</text>
+  <text x="30" y="60" font-size="12" fill="#64748B">高维语义空间的二维投影示意：语义相近的文本投影在同一区域，相似度 = 向量距离</text>
+
+  <!-- 坐标系 -->
+  <line x1="80" y1="400" x2="560" y2="400" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrV)"/>
+  <line x1="80" y1="400" x2="80" y2="90" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrV)"/>
+  <text x="560" y="422" font-size="11" fill="#64748B" text-anchor="middle">维度 1（示意）</text>
+  <text x="60" y="90" font-size="11" fill="#64748B" text-anchor="end">维度 2（示意）</text>
+
+  <!-- 动物簇 -->
+  <circle cx="170" cy="180" r="58" fill="#F0F9E8" stroke="#6DB33F" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <circle cx="150" cy="170" r="6" fill="#6DB33F"/>
+  <text x="150" y="152" font-size="11" fill="#1F2937" text-anchor="middle">"小猫"</text>
+  <circle cx="195" cy="205" r="6" fill="#6DB33F"/>
+  <text x="207" y="222" font-size="11" fill="#1F2937" text-anchor="middle">"小狗"</text>
+  <circle cx="145" cy="210" r="6" fill="#6DB33F"/>
+  <text x="122" y="228" font-size="11" fill="#1F2937" text-anchor="middle">"金鱼"</text>
+  <text x="170" y="125" font-size="12" font-weight="bold" fill="#4A8A2A" text-anchor="middle">动物 / 宠物</text>
+
+  <!-- 车辆簇 -->
+  <circle cx="430" cy="330" r="58" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <circle cx="410" cy="322" r="6" fill="#2563EB"/>
+  <text x="398" y="308" font-size="11" fill="#1F2937" text-anchor="middle">"轿车"</text>
+  <circle cx="455" cy="345" r="6" fill="#2563EB"/>
+  <text x="472" y="356" font-size="11" fill="#1F2937" text-anchor="middle">"卡车"</text>
+  <text x="430" y="285" font-size="12" font-weight="bold" fill="#1D4ED8" text-anchor="middle">车辆</text>
+
+  <!-- 编程簇 -->
+  <circle cx="460" cy="145" r="58" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <circle cx="445" cy="135" r="6" fill="#7C3AED"/>
+  <text x="432" y="120" font-size="11" fill="#1F2937" text-anchor="middle">"Java"</text>
+  <circle cx="487" cy="158" r="6" fill="#7C3AED"/>
+  <text x="505" y="148" font-size="11" fill="#1F2937" text-anchor="middle">"Spring"</text>
+  <text x="460" y="95" font-size="12" font-weight="bold" fill="#6D28D9" text-anchor="middle">编程</text>
+
+  <!-- 查询点 -->
+  <circle cx="250" cy="150" r="7" fill="#DC2626"/>
+  <text x="250" y="132" font-size="11.5" font-weight="bold" fill="#991B1B" text-anchor="middle">查询："小猫" 的向量</text>
+
+  <!-- 近距离 -->
+  <line x1="250" y1="150" x2="150" y2="170" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="6 3"/>
+  <text x="196" y="148" font-size="10.5" fill="#991B1B">距离小</text>
+  <text x="186" y="164" font-size="10.5" fill="#991B1B">相似度高</text>
+
+  <!-- 远距离 -->
+  <line x1="250" y1="150" x2="430" y2="330" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <text x="352" y="252" font-size="10.5" fill="#64748B">距离大</text>
+  <text x="348" y="268" font-size="10.5" fill="#64748B">相似度低</text>
+
+  <!-- 右侧向量说明 -->
+  <rect x="590" y="85" width="300" height="180" rx="10" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="740" y="112" font-size="12.5" font-weight="bold" fill="#334155" text-anchor="middle">每段文本 = 一个浮点数组</text>
+  <text x="612" y="140" font-size="11.5" fill="#1F2937">"小猫"　[0.83, 0.12, -0.47, ...]</text>
+  <text x="612" y="162" font-size="11.5" fill="#1F2937">"小狗"　[0.79, 0.18, -0.41, ...]</text>
+  <text x="612" y="184" font-size="11.5" fill="#1F2937">"轿车"　[-0.61, 0.55, 0.33, ...]</text>
+  <text x="612" y="216" font-size="11" fill="#475569">数组长度 = 维度（如 384 / 1536）</text>
+  <text x="612" y="238" font-size="11" fill="#475569">同一模型生成的向量才可比较</text>
+  <text x="612" y="258" font-size="11" fill="#475569">换模型必须整体重建向量库</text>
+
+  <rect x="590" y="285" width="300" height="100" rx="10" fill="#F0F9E8" stroke="#6DB33F"/>
+  <text x="740" y="312" font-size="12.5" font-weight="bold" fill="#4A8A2A" text-anchor="middle">支撑的应用</text>
+  <text x="612" y="338" font-size="11.5" fill="#1F2937">• 语义搜索：按"意思"而非"关键词"召回</text>
+  <text x="612" y="358" font-size="11.5" fill="#1F2937">• 推荐 / 分类：同类内容向量聚集</text>
+  <text x="612" y="378" font-size="11.5" fill="#1F2937">• RAG 检索：第 16 章的核心底座</text>
+
+  <rect x="80" y="430" width="810" height="38" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="485" y="454" font-size="12.5" fill="#334155" text-anchor="middle">Java 开发者视角：把 EmbeddingModel 当"文本哈希函数"用——只是输出的是语义相近则数值相近的向量，而非随机散列</text>
+</svg>

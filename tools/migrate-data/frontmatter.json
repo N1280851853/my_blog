@@ -1,0 +1,948 @@
+{
+ "git/gitAdvanced.md": {
+  "stem": "IDEA项目使用Git管理",
+  "title": "IDEA项目使用Git管理",
+  "categories": ["Git"],
+  "tags": ["Git", "IDEA", "Gitee"],
+  "description": "以 IDEA 与 Gitee 为环境的 Git 图形化操作实战：从远程仓库拉取项目、界面与命令行两种方式完成暂存提交推送、本地项目关联 Gitee、查看操作记录与获取最新代码，再到分支创建、切换、合并与冲突解决，全程截图演示。",
+  "keywords": "Git,IDEA,Gitee,分支管理,冲突解决"
+ },
+ "git/git使用手册.md": {
+  "stem": "Git使用指南",
+  "title": "Git 使用指南",
+  "categories": ["Git"],
+  "tags": ["Git", "命令手册"],
+  "description": "基于 Git 官方文档整理的命令速查手册，覆盖初始配置、日常工作流、撤销回退、分支管理、合并冲突、远程协作、stash、tag、rebase、cherry-pick、子模块与 blame/bisect/reflog 排查等 16 个场景，每条命令附注释说明。",
+  "keywords": "Git,命令手册,rebase,stash,submodule"
+ },
+ "git/pull与fetch的区别.md": {
+  "stem": "pull与fetch的区别",
+  "title": "pull与fetch的区别",
+  "categories": ["Git"],
+  "tags": ["Git", "远程仓库"],
+  "description": "辨析 git fetch 与 git pull 的行为差异：fetch 只下载远端更新不改工作区，pull 等价于 fetch 加 merge 会立即合并；配合示例说明如何先用 fetch 查看差异再手动合并，给出日常协作中更稳妥的用法建议。",
+  "keywords": "Git,fetch,pull,merge,远程仓库"
+ },
+ "git/关于CherryPick.md": {
+  "stem": "关于Cherry-Pick",
+  "title": "关于Cherry-Pick",
+  "categories": ["Git"],
+  "tags": ["Git", "cherry-pick"],
+  "description": "记录一次真实工作场景：accept 分支代码暂不能上线，需向 master 摘取指定提交，却因本地工作区不干净被 cherry-pick 拒绝；通过 stash push -u 贮藏现场、切换分支 pull 后摘取、再 stash pop --index 恢复的完整步骤。",
+  "keywords": "Git,cherry-pick,stash,分支管理"
+ },
+ "git/将已关联git仓库的项目取消关联给另一个.md": {
+  "stem": "将已关联git仓库的项目取消关联给另一个",
+  "title": "将已关联git仓库的项目取消关联给另一个",
+  "categories": ["Git"],
+  "tags": ["Git", "远程仓库"],
+  "description": "四步把已关联 Gitee 仓库的项目迁移到另一个远程仓库：git remote -v 检查当前关联、remote remove 移除旧 origin、remote add 绑定新地址、push -u origin --all 推送全部分支与历史，每步附命令说明与验证方法。",
+  "keywords": "Git,remote,origin,仓库迁移"
+ },
+ "typora/README.md": {
+  "stem": "Markdown与Typora",
+  "title": "Markdown的基本使用及Typora工具",
+  "categories": ["计算机基础"],
+  "tags": ["Markdown", "Typora", "写作工具"],
+  "description": "面向博客写作的 Markdown 基础语法与 Typora 快捷键入门：涵盖标题、段落换行、分割线、文字样式、上下标、列表、区块引用、代码块与链接等常用写法，对照 Typora 实时预览演示，帮助新手摆脱手写标记符号的繁琐。",
+  "keywords": "Markdown,Typora,快捷键,写作工具"
+ },
+ "guide.md": {
+  "stem": "手动实现RPC项目背景",
+  "title": "手动实现RPC项目背景",
+  "categories": ["Java基础"],
+  "tags": ["RPC", "Java", "项目背景"],
+  "description": "手动实现 RPC 框架系列的开篇：从企业流量暴增引出服务间调用性能、链路治理与熔断降级等需求，对比 HTTP 与 RPC 两大远程调用派别，说明 RPC 基于 TCP/IP 的性能优势与 Dubbo、gRPC、Thrift 等主流技术栈，并给出学习本系列所需的环境准备。",
+  "keywords": "RPC,远程调用,Dubbo,项目背景"
+ },
+ "01/rpc/README.md": {
+  "stem": "初识RPC框架",
+  "title": "初识RPC框架",
+  "categories": ["Java基础"],
+  "tags": ["RPC", "框架设计"],
+  "description": "手写 RPC 框架前的整体设计：认识 RPC 远程调用的 Server/Client/Stub 核心组件与调用流程，逐层拆解代理层、路由层、协议层、可插拔组件、注册中心、容错层、服务提供者线程池与接入层的职责与设计思路，强调分层设计是写好中间件的关键。",
+  "keywords": "RPC,框架设计,分层,注册中心,容错"
+ },
+ "01/rpc/network/networkmodel.md": {
+  "stem": "深入理解网络通信模型的核心",
+  "title": "深入理解网络通信模型的核心",
+  "categories": ["计算机基础"],
+  "tags": ["网络", "IO模型", "RPC"],
+  "description": "搭建 RPC 网络通信模型前的 IO 技术铺垫：辨析同步/异步与阻塞/非阻塞两组概念，从 Java BIO 阻塞 IO 示例讲起，对比 NIO 的 select/poll/epoll 三种模型差异，再介绍 Netty 框架的高性能传输与良好封装性，为后续框架开发选型打底。",
+  "keywords": "网络模型,BIO,NIO,epoll,Netty"
+ },
+ "01/Java/Thymeleaf.md": {
+  "stem": "Thymeleaf",
+  "title": "Thymeleaf",
+  "categories": ["Java基础"],
+  "tags": ["Thymeleaf", "模板引擎", "SpringBoot"],
+  "description": "Thymeleaf 模板引擎入门：介绍其自然模板机制与 Spring Boot 集成方式，梳理变量表达式、选择表达式、消息表达式、链接表达式与片段表达式等核心语法，并通过登录页面小案例演示 th:text、th:action 等属性在前后端数据交互中的实际用法。",
+  "keywords": "Thymeleaf,模板引擎,SpringBoot,表达式"
+ },
+ "01/springbootdatajdbc/datajdbc.md": {
+  "stem": "SpringBoot默认操作数据库",
+  "title": "Spring Boot默认对数据库的操作",
+  "categories": ["Java基础"],
+  "tags": ["SpringBoot", "JDBC", "Druid"],
+  "description": "Spring Boot 数据库操作实战：以家居表案例演示默认 JDBC 加 HikariDataSource 组合的建库、引依赖、配数据源与测试全流程，再将默认数据源切换为 Druid（自定义与 starter 两种方式），并实现 SQL 监控、Web 关联监控与 SQL 防火墙等监控功能。",
+  "keywords": "SpringBoot,JDBC,HikariCP,Druid,SQL监控"
+ },
+ "01/springMybatis/mybatis.md": {
+  "stem": "SpringBoot整合MyBatis",
+  "title": "Spring Boot整合MyBatis",
+  "categories": ["Java基础"],
+  "tags": ["MyBatis", "SpringBoot"],
+  "description": "以 monster 表案例演示 Spring Boot 整合 MyBatis：建库建表、切换 Druid 数据源、配置 MyBatis，说明 mybatis-config.xml 在 Spring Boot 中的对应写法，编写 service/controller 完成前后端数据交互并分析常见问题。",
+  "keywords": "SpringBoot,MyBatis,整合,mapper,数据交互"
+ },
+ "01/springMybatis/mp.md": {
+  "stem": "SpringBoot整合MyBatis-Plus",
+  "title": "Spring Boot整合MyBatis-Plus",
+  "categories": ["Java基础"],
+  "tags": ["MyBatis-Plus", "SpringBoot"],
+  "description": "MyBatis-Plus 入门与 Spring Boot 整合实战：介绍 MP 只增强不改变的理念与内置 CRUD、条件构造器、Lambda 调用、分页插件等特性，演示 DAO 层 BaseMapper 配置与 select 测试、service/controller 前后端交互，并解答实体类与表名不一致等常见问题。",
+  "keywords": "MyBatis-Plus,SpringBoot,CRUD,条件构造器"
+ },
+ "java/designmode/foreword.md": {
+  "stem": "设计模式前言",
+  "title": "设计模式前言",
+  "categories": ["Java基础"],
+  "tags": ["设计模式", "Java", "面向对象"],
+  "description": "设计模式系列前言：从接口、抽象类、继承与多态等面向对象基础讲起，辨析菱形继承问题及接口的解决方式，介绍单一职责、开闭、里氏替换等六大核心原则与三大分类，并给出从基础学习到面试备战的四阶段学习路线。",
+  "keywords": "设计模式,面向对象,六大原则,学习路线"
+ },
+ "java/designmode/sign.md": {
+  "stem": "单例模式",
+  "title": "什么是单例模式？",
+  "categories": ["Java基础"],
+  "tags": ["设计模式", "Java", "单例"],
+  "description": "单例模式详解：确保一个类只有一个实例并提供全局访问点，讲解饿汉式、懒汉式、双重检查锁定、静态内部类与枚举五种实现的写法与线程安全性差异，分析应用场景与优缺点，并结合开源框架源码说明实际应用。",
+  "keywords": "设计模式,单例,双重检查锁,枚举,线程安全"
+ },
+ "java/designmode/duty.md": {
+  "stem": "责任链模式",
+  "title": "什么是责任链模式",
+  "categories": ["Java基础"],
+  "tags": ["设计模式", "Java", "责任链"],
+  "description": "责任链模式入门与实战：将请求的发送者与接收者解耦，让多个处理对象连成一条链依次传递请求，通过具体 demo 演示链式处理器的组装与调用，分析责任链在源码中的应用，并总结适用场景与注意事项。",
+  "keywords": "设计模式,责任链,解耦,拦截器"
+ },
+ "java/designmode/factory.md": {
+  "stem": "工厂模式",
+  "title": "工厂设计模式",
+  "categories": ["Java基础"],
+  "tags": ["设计模式", "Java", "工厂"],
+  "description": "工厂方法模式详解：定义创建对象的接口让子类决定实例化哪个类，将对象创建与使用解耦，讲解为什么要用工厂方法、应用场景、基本结构与代码实现，分析优缺点，并通过扩展源码分析展示其在开源框架中的实际应用。",
+  "keywords": "设计模式,工厂方法,解耦,源码分析"
+ },
+ "java/designmode/abstract_factory.md": {
+  "stem": "抽象工厂模式",
+  "title": "抽象工厂模式",
+  "categories": ["Java基础"],
+  "tags": ["设计模式", "Java", "抽象工厂"],
+  "description": "抽象工厂模式详解：围绕产品族创建一系列相关对象而无需指定具体类，讲解基本结构与代码实现，辨析简单工厂、工厂方法、抽象工厂三者区别，分析应用场景与优缺点，结合源码分析扩展理解，并附相关面试题。",
+  "keywords": "设计模式,抽象工厂,产品族,工厂方法"
+ },
+ "java/designmode/建造者模式.md": {
+  "stem": "建造者模式",
+  "title": "什么是建造者模式",
+  "categories": ["Java基础"],
+  "tags": ["设计模式", "Java", "建造者"],
+  "description": "建造者模式详解：将复杂对象的构建过程与表示分离，使同样的构建过程可以创建不同的表示，讲解应用场景、基本结构与代码实现，分析优缺点，结合开源框架源码展示实际应用，并附相关面试题帮助巩固。",
+  "keywords": "设计模式,建造者,复杂对象,链式调用"
+ },
+ "java/designmode/原型模式.md": {
+  "stem": "原型模式",
+  "title": "什么是原型模式？",
+  "categories": ["Java基础"],
+  "tags": ["设计模式", "Java", "原型"],
+  "description": "原型模式详解：通过复制现有实例来创建新对象，避免重复初始化开销，讲解应用场景、基本结构与代码实现，分析优缺点，并结合开源框架源码说明原型模式的实际应用。",
+  "keywords": "设计模式,原型,克隆,深拷贝",
+  "garbageClean": true
+ },
+ "java/designmode/创建型设计模式.md": {
+  "stem": "创建型设计模式",
+  "title": "创建型设计模式",
+  "categories": ["Java基础"],
+  "tags": ["设计模式", "Java", "创建型"],
+  "description": "创建型设计模式概述：专门解决对象创建问题的一类模式，关注对象怎么创建、何时创建、由谁创建，将创建逻辑与业务逻辑解耦以保持单一职责，按实用性从高到低列出单例、工厂方法、抽象工厂、建造者、原型五种模式，作为系列导读。",
+  "keywords": "设计模式,创建型,单例,工厂,建造者",
+  "garbageClean": true
+ },
+ "java/designmode/代理模式.md": {
+  "stem": "代理模式",
+  "title": "什么是代理模式？",
+  "categories": ["Java基础"],
+  "tags": ["设计模式", "Java", "代理"],
+  "description": "代理模式详解：为目标对象提供一个替身以控制对它的访问，讲解应用场景、基本结构与代码实现，分析优缺点，并结合开源框架源码说明代理模式的实际应用。",
+  "keywords": "设计模式,代理,动态代理,AOP"
+ },
+ "java/designmode/结构性设计模式.md": {
+  "stem": "结构型设计模式",
+  "title": "结构型设计模式",
+  "categories": ["Java基础"],
+  "tags": ["设计模式", "Java", "结构型"],
+  "description": "结构型设计模式概述：关注类与对象的组合方式，通过继承和组合把已有的类合理拼装，让系统结构更清晰、松耦合、易扩展复用，按实用性从高到低列出代理、装饰、适配器、外观、组合、桥接、享元七种模式，作为系列导读。",
+  "keywords": "设计模式,结构型,组合,松耦合"
+ },
+ "java/designmode/适配器模式.md": {
+  "stem": "适配器模式",
+  "title": "什么是适配器模式?",
+  "categories": ["Java基础"],
+  "tags": ["设计模式", "Java", "适配器"],
+  "description": "适配器模式详解：将一个类的接口转换成客户端期望的另一个接口，让原本不兼容的类可以协同工作，讲解应用场景、基本结构与代码实现，分析优缺点，并结合开源框架源码展示适配器在真实项目中的应用。",
+  "keywords": "设计模式,适配器,接口转换,兼容"
+ },
+ "java/designmode/装饰模式.md": {
+  "stem": "装饰模式",
+  "title": "什么是装饰模式",
+  "categories": ["Java基础"],
+  "tags": ["设计模式", "Java", "装饰"],
+  "description": "装饰模式详解：在不改变原有对象结构的前提下动态地给对象添加职责，比继承更灵活地扩展功能，讲解应用场景、基本结构与代码实现，分析优缺点，并结合源码分析展示装饰模式的经典应用。",
+  "keywords": "设计模式,装饰,动态扩展,IO流"
+ },
+ "java/javaFundation/README.md": {
+  "stem": "初识Java",
+  "title": "初识Java",
+  "categories": ["Java基础"],
+  "tags": ["Java", "JDK", "JVM"],
+  "description": "Java 入门与运行原理：介绍 JDK 的组成与 Java 编译型加解释型相结合的语言特性，讲解 JIT 如何识别热点代码、HotSpot 虚拟机与 JVM 的关系，为后续深入编译优化与内存区域等专题打下基础。",
+  "keywords": "Java,JDK,JVM,JIT,HotSpot"
+ },
+ "java/javaFundation/neilian.md": {
+  "stem": "什么是方法内联",
+  "title": "什么是方法内联",
+  "categories": ["Java基础"],
+  "tags": ["JVM", "JIT", "方法内联"],
+  "description": "JIT 编译优化之方法内联：把被调用方法的字节码直接嵌入调用处，省去方法调用开销并为后续优化创造条件，讲解内联的原理与触发条件，帮助理解 JVM 即时编译器的关键优化手段。",
+  "keywords": "JVM,JIT,方法内联,编译优化"
+ },
+ "java/javaFundation/sidaima.md": {
+  "stem": "什么是死代码消除",
+  "title": "什么是死代码消除",
+  "categories": ["Java基础"],
+  "tags": ["JVM", "JIT", "死代码消除"],
+  "description": "JIT 编译优化之死代码消除：识别并删除程序中永远不会执行或结果无用的代码，减少无效指令与内存占用，讲解死代码的判定方式与消除原理，是理解 JVM 即时编译优化系列的一环。",
+  "keywords": "JVM,JIT,死代码消除,DCE"
+ },
+ "java/javaFundation/for.md": {
+  "stem": "什么是循环展开",
+  "title": "什么是循环展开",
+  "categories": ["Java基础"],
+  "tags": ["JVM", "JIT", "循环展开"],
+  "description": "JIT 编译优化之循环展开：通过复制循环体减少循环控制指令的执行次数，以空间换时间提升热点循环的执行效率，讲解循环展开的原理与适用条件，是 JVM 即时编译优化系列专题之一。",
+  "keywords": "JVM,JIT,循环展开,编译优化"
+ },
+ "java/javaFundation/kongjian.md": {
+  "stem": "Java内存区域详解",
+  "title": "Java内存区域详解（重点）",
+  "categories": ["Java基础"],
+  "tags": ["JVM", "内存区域", "运行时数据"],
+  "description": "Java 内存区域详解：梳理 JVM 运行时数据区域的划分，讲解程序计数器、虚拟机栈、本地方法栈、堆与方法区各自的职责、线程共享情况与溢出异常，是理解 Java 内存模型与垃圾回收的重点基础。",
+  "keywords": "JVM,内存区域,堆,栈,方法区"
+ },
+ "java/javaFundation/range.md": {
+  "stem": "什么是范围分析",
+  "title": "什么是范围分析",
+  "categories": ["Java基础"],
+  "tags": ["JVM", "JIT", "范围分析"],
+  "description": "JIT 编译优化之范围分析：通过分析变量的取值范围来消除冗余的边界检查与条件判断，讲解其与逃逸分析的关系、能支撑的优化类型以及 JVM 的实现方式，配合示例帮助理解即时编译器的推导能力。",
+  "keywords": "JVM,JIT,范围分析,边界检查"
+ },
+ "java/javaFundation/taoyi.md": {
+  "stem": "什么是逃逸分析",
+  "title": "什么是逃逸分析",
+  "categories": ["Java基础"],
+  "tags": ["JVM", "逃逸分析", "栈上分配"],
+  "description": "JIT 编译优化之逃逸分析：判断对象的作用域是否逃出方法或线程，从而支撑栈上分配、标量替换与锁消除等优化，讲解逃逸的定义与分析过程，附代码对比与编译运行实验验证优化效果。",
+  "keywords": "JVM,逃逸分析,栈上分配,标量替换,锁消除"
+ },
+ "java/javaFundation/lock.md": {
+  "stem": "什么是锁消除",
+  "title": "什么是锁消除",
+  "categories": ["Java基础"],
+  "tags": ["JVM", "锁", "CAS"],
+  "description": "JVM 锁优化全景：讲解锁消除、锁粗化与锁膨胀的原理，梳理偏向锁、轻量级锁、重量级锁的状态与升级路径，再深入 CAS 的操作逻辑、三个操作数与缺点及 AtomicInteger 应用，附总结对比与代码示例。",
+  "keywords": "JVM,锁消除,锁膨胀,偏向锁,CAS"
+ },
+ "java/spring/mvc/Spring MVC中的拦截器是什么,如何定义.md": {
+  "stem": "SpringMVC中的拦截器是什么-如何定义",
+  "title": "Spring MVC中的拦截器是什么,如何定义",
+  "categories": ["Java基础"],
+  "tags": ["SpringMVC", "拦截器", "Spring"],
+  "description": "Spring MVC 拦截器详解：在请求到达 Controller 前、执行后、视图渲染后三个时机插入自定义逻辑的 AOP 机制，常用于登录校验、耗时统计与请求日志；两步定义——实现 HandlerInterceptor 三个方法并在 WebMvcConfigurer 注册路径，附扩展知识与面试追问。",
+  "keywords": "SpringMVC,拦截器,HandlerInterceptor,登录校验"
+ },
+ "java/springboot/annotation/PostConstruct.md": {
+  "stem": "PostConstruct注解",
+  "title": "@PostConstruct",
+  "categories": ["Java基础"],
+  "tags": ["SpringBoot", "注解", "生命周期"],
+  "description": "@PostConstruct 注解详解：标注 Bean 初始化完成后执行的回调方法，讲解基本作用、使用示例、与构造方法及依赖注入的执行时机关系、注意事项与典型使用场景，并列举常见错误帮助避坑。",
+  "keywords": "SpringBoot,PostConstruct,Bean生命周期,初始化"
+ },
+ "java/springboot/annotation/PreDestroy.md": {
+  "stem": "PreDestroy注解",
+  "title": "@PreDestroy",
+  "categories": ["Java基础"],
+  "tags": ["SpringBoot", "注解", "生命周期"],
+  "description": "@PreDestroy 注解详解：标注 Bean 销毁前执行的清理回调，讲解作用与使用示例、资源释放等典型场景、与 Spring 生命周期的执行时机对比、注意事项，并给出完整生命周期示例与对比总结。",
+  "keywords": "SpringBoot,PreDestroy,Bean生命周期,资源释放"
+ },
+ "java/springboot/annotation/Qualifier.md": {
+  "stem": "Qualifier注解",
+  "title": "@Qualifier",
+  "categories": ["Java基础"],
+  "tags": ["SpringBoot", "注解", "依赖注入"],
+  "description": "@Qualifier 注解详解：解决同类型多个 Bean 注入时的歧义问题，讲解按名称限定注入的作用机制、常见使用方式、与 @Primary 等相关注解的区别，并给出实际开发中的选择建议。",
+  "keywords": "SpringBoot,Qualifier,依赖注入,Bean歧义"
+ },
+ "java/springboot/annotation/Primary.md": {
+  "stem": "Primary注解",
+  "title": "@Primary",
+  "categories": ["Java基础"],
+  "tags": ["SpringBoot", "注解", "依赖注入"],
+  "description": "@Primary 注解详解：同类型多个 Bean 时指定优先注入的默认候选，讲解在 @Bean 方法与组件类上的用法、Spring 自动装配的选择顺序、与 @Qualifier 的核心区别，覆盖多数据源、策略模式、多缓存等典型场景并附常见面试题。",
+  "keywords": "SpringBoot,Primary,自动装配,多数据源"
+ },
+ "java/springboot/skill/DynamicDataBase.md": {
+  "stem": "SpringBoot多数据源切换",
+  "title": "Spring Boot+Mybatis实现多数据源切换",
+  "categories": ["Java基础"],
+  "tags": ["SpringBoot", "MyBatis", "多数据源"],
+  "description": "Spring Boot 加 MyBatis 实现多数据源切换：从前置配置讲起，重点演示动态数据源的定义与 @Primary 标记、数据源路由的关键配置，并给出拓展思路，帮助在单应用中按业务访问多个数据库。",
+  "keywords": "SpringBoot,MyBatis,多数据源,动态数据源"
+ },
+ "java/springboot/skill/SpringBoot3-MybatisPlus多数据源配置指南.md": {
+  "stem": "SpringBoot3-MybatisPlus多数据源配置指南",
+  "title": "Spring Boot 3.x + MyBatis-Plus 多数据源配置完整指南",
+  "categories": ["Java基础"],
+  "tags": ["SpringBoot", "MyBatis-Plus", "多数据源"],
+  "description": "Spring Boot 3.x 与 MyBatis-Plus 多数据源配置完整指南：从多数据源的本质与整体架构讲起，逐步完成依赖、yml、实体、Mapper 与数据源配置类，编写测试验证，详解关键注解机制，附常见坑排错手册与五步心法总结。",
+  "keywords": "SpringBoot3,MyBatis-Plus,多数据源,排错"
+ },
+ "java/Spring AI/README.md": {
+  "stem": "SpringAI什么是大模型应用",
+  "title": "什么是大模型应用",
+  "categories": ["AI"],
+  "tags": ["SpringAI", "AI", "RAG"],
+  "description": "Spring AI 入门：什么是大模型应用，梳理 Prompt、Agent 加 Function Calling、RAG 与模型微调四种常见技术架构，再动手用 Spring AI 开发对话机器人，覆盖依赖引入、yml 配置、代码开发与提示词工程、智能客服等高级能力。",
+  "keywords": "SpringAI,大模型应用,RAG,FunctionCalling,对话机器人"
+ },
+ "java/Spring AI/SpringAI-2.0-学习文档.md": {
+  "stem": "SpringAI-2.0学习文档",
+  "title": "Spring AI 2.0 学习文档",
+  "categories": ["AI"],
+  "tags": ["SpringAI", "AI", "LLM"],
+  "description": "Spring AI 2.0 系统学习文档：从概述与环境搭建讲起，覆盖 ChatModel 与 ChatClient 两层 API、提示词工程、结构化输出、Advisors、对话记忆、工具调用、MCP、向量库、ETL 管道、RAG 与可观测性，附 2.0 迁移指南与文档对话综合实战。",
+  "keywords": "SpringAI,ChatClient,MCP,RAG,工具调用"
+ },
+ "ai/cursor/README.md": {
+  "stem": "Cursor使用技巧",
+  "title": "Cursor使用技巧",
+  "categories": ["AI"],
+  "tags": ["Cursor", "AI编程", "MCP"],
+  "description": "Cursor 使用技巧速记：Ctrl+I 打开聊天面板、把工作交给后台处理、设置 MCP 服务器、引用指定代码进行 AI 对话，四个高频操作配截图演示，帮助快速上手这款 AI 编程编辑器。",
+  "keywords": "Cursor,AI编程,MCP,快捷键"
+ },
+ "ai/dashscope/readme.md": {
+  "stem": "什么是DashScope",
+  "title": "什么是DashScope",
+  "categories": ["AI"],
+  "tags": ["DashScope", "百炼", "LLM"],
+  "description": "什么是 DashScope（百炼）：阿里云一站式大模型服务平台，以 MaaS 模式让开发者通过 API 低成本接入通义千问等模型，介绍模型广场（千问、万相、听悟、视觉与 Embedding）、统一 RESTful API 与多语言 SDK，以及企业级安全可靠性。",
+  "keywords": "DashScope,百炼,通义千问,MaaS,阿里云"
+ },
+ "ai/langchain/studu_day1/README.md": {
+  "stem": "LangChain概念介绍",
+  "title": "LangChain概念介绍",
+  "categories": ["AI"],
+  "tags": ["LangChain", "Agent", "LLM"],
+  "description": "LangChain 入门第一课：从单一大语言模型无法与外部系统交互的局限性讲起，说明 LangChain 作为大模型与应用间中间层的三大定位——打通外部资源、封装底层复杂逻辑、支撑多智能体协作，并介绍 RAG、Agent 构建与对话系统等典型应用场景。",
+  "keywords": "LangChain,Agent,RAG,智能体,中间层"
+ },
+ "ai/langGraph4j/LangGraph4j入门.md": {
+  "stem": "LangGraph4j入门",
+  "title": "LangGraph4j入门",
+  "categories": ["AI"],
+  "tags": ["LangGraph4j", "Agent", "工作流"],
+  "description": "LangGraph4j 入门：以 AI 代码生成平台需要按场景搜索随机图片的需求为例，对比交给 AI 自主调用工具与标准化工作流两种方案，介绍这个 Java 版 AI 工作流框架的核心 StateGraph 有向图、节点边状态与循环支持，可与 Langchain4j 和 Spring AI 集成。",
+  "keywords": "LangGraph4j,StateGraph,AI工作流,Java"
+ },
+ "ai/skill/ai使用小技巧.md": {
+  "stem": "AI使用小技巧",
+  "title": "AI使用小技巧",
+  "categories": ["AI"],
+  "tags": ["AI", "Prompt", "效率"],
+  "description": "AI 使用小技巧：先厘清大语言模型 LLM 的定义与特点，再针对 AI 理解与表达意图不一致的痛点，分享 12 个精选 Prompt 提示词框架，帮助在日常对话与开发中更高效地与 AI 协作。",
+  "keywords": "AI,LLM,Prompt,提示词框架"
+ },
+ "ai/小项目/记账本/kimi/overview.md": {
+  "stem": "打工人小账本交付说明",
+  "title": "打工人小账本 · 交付说明",
+  "categories": ["AI"],
+  "tags": ["AI", "小项目", "前端"],
+  "description": "打工人小账本交付说明：一个零外部依赖的单文件离线 HTML 记账工作台，实现真实时薪计算、10 秒记账换算工作时长、月度总结甜甜圈图、自由基金安全垫、SVG 存款曲线与情景模拟，数据存 localStorage 支持 JSON 导入导出，奶油薄荷手账风适配移动端。",
+  "keywords": "AI小项目,记账本,时薪计算,单文件HTML"
+ },
+ "ai/笔记/Agent Skill.md": {
+  "stem": "Agent-Skill笔记",
+  "title": "Agent Skill学习笔记",
+  "categories": ["AI"],
+  "tags": ["Agent", "Skill", "AI"],
+  "description": "Agent Skill 学习笔记：把 Skill 理解为大模型可随时翻阅的说明文档，核心机制是按需加载节省 token；进阶讲解 Reference 条件触发资料与 Scripts 可执行代码的区别、三层渐进式披露，并对比 Skill 与 MCP 的分工——MCP 提供数据，Skill 教会模型处理数据。",
+  "keywords": "AgentSkill,按需加载,渐进式披露,MCP"
+ },
+ "ai/笔记/MCPvsCLI.md": {
+  "stem": "MCP与CLI的区别",
+  "title": "MCP VS CLI",
+  "categories": ["AI"],
+  "tags": ["MCP", "CLI", "AI"],
+  "description": "MCP 与 CLI 的辨析：MCP 是把外部工具与数据源暴露给 Agent 的协议接入层，CLI 是人与 Agent 共用的命令行入口；分析 MCP 上下文 token 占用高、黑盒排错难等设计问题，对比 CLI 渐进式披露、可复现错误与管道组合优势，并说明多租户严格权限场景 MCP 更合适。",
+  "keywords": "MCP,CLI,Codex,Token消耗,Agent工具"
+ },
+ "ai/笔记/readme.md": {
+  "stem": "AI学习笔记",
+  "title": "AI学习过程中的笔记",
+  "categories": ["AI"],
+  "tags": ["AI", "LLM", "缓存"],
+  "description": "AI 学习过程的小点记录：以 DeepSeek 上下文硬盘缓存为例讲清缓存命中条件与计费差异，给出复用 prompt 降低成本的思路，并覆盖结构化输出、SSE 流式输出、AI 对话技巧与提示词注入等主题。",
+  "keywords": "AI,DeepSeek,缓存,结构化输出,SSE,提示词注入"
+ },
+ "ai/笔记/名词解释.md": {
+  "stem": "AI名词解释",
+  "title": "AI名词解释",
+  "categories": ["AI"],
+  "tags": ["ReAct", "Agent", "术语"],
+  "description": "AI 名词解释三则：ReAct（Reasoning 加 Acting）推理加行动模式、Plan-and-Execute 先规划再执行模式、Harness 防护网——把 AI 比作马、Harness 比作马具，围绕 Harness 做工程设计即 Harness 工程，短小精悍的术语速记。",
+  "keywords": "ReAct,Plan-and-Execute,Harness,AI术语"
+ },
+ "ai/笔记/实战.md": {
+  "stem": "AI实战提示词模板",
+  "title": "AI实战：复杂项目需求提示词模板",
+  "categories": ["AI"],
+  "tags": ["Prompt", "模板", "AI"],
+  "description": "AI 开发复杂项目的实战提示词模板：先写好需求文档再发给 AI，以 ai-chat 项目为例给出角色、任务、约束三段式提示词——先生成接口文档确认后再生成后端代码与配置启动文档，要求通过 Context7 获取最新 Spring Boot 与 Spring AI 官方文档。",
+  "keywords": "Prompt模板,需求文档,Context7,ai-chat"
+ },
+ "mianshi/场景题/App请求从北京到南京服务器经历了什么.md": {
+  "stem": "App请求从北京到南京服务器经历了什么",
+  "title": "App请求从北京到南京服务器经历了什么",
+  "categories": ["面试"],
+  "tags": ["网络", "DNS", "场景题"],
+  "description": "以 App 从北京终端请求南京服务器为例，逐步走完网络全链路：应用层 DNS 智能解析、传输层 TCP 握手与 TLS 安全建连、协议栈逐层封装、本地接入与 NAT 转换、跨省骨干网路由与光传输，最后南京机房接入解封装与响应回传，附协议栈职责速览。",
+  "keywords": "网络全链路,DNS,TCP,TLS,NAT,骨干网"
+ },
+ "mianshi/场景题/Java-Stream-Sorted-详解与排序场景.md": {
+  "stem": "JavaStreamSorted详解",
+  "title": "Java Stream.sorted() 详解与常见排序场景",
+  "categories": ["面试"],
+  "tags": ["Java", "Stream", "排序"],
+  "description": "Java Stream.sorted() 详解：自然排序与 Comparator 定制排序的用法，多字段排序、倒序、null 处理等常见排序场景样例代码，Comparator 常用静态方法速查表，以及稳定性与性能等常见陷阱和注意事项。",
+  "keywords": "Java,Stream,sorted,Comparator,排序"
+ },
+ "mianshi/场景题/TCP连接相关.md": {
+  "stem": "TCP为什么是三次握手",
+  "title": "TCP为什么是三次握手",
+  "categories": ["面试"],
+  "tags": ["TCP", "网络", "面试"],
+  "description": "面试题：TCP 建立连接为什么是三次握手而不是两次或四次？三次握手确认双方收发能力正常并同步初始序列号；两次无法让服务器确认客户端收到 SYN-ACK、易受历史连接请求影响，四次则没必要，因为 SYN 与 ACK 可以合并在一个报文中发送。",
+  "keywords": "TCP,三次握手,SYN,ACK,序列号"
+ },
+ "mianshi/场景题/博客置顶和收藏功能如何实现.md": {
+  "stem": "博客置顶和收藏功能如何实现",
+  "title": "博客置顶和收藏功能如何实现",
+  "categories": ["面试"],
+  "tags": ["场景题", "系统设计", "Redis"],
+  "description": "场景题：用户发帖网站的置顶与收藏功能如何实现？帖子表加 is_top 与 top_time 字段实现作者置顶与排序，独立收藏表加唯一约束防重复收藏，并讨论 Redis 计数缓存、异步统计收藏数、权限校验与管理员置顶等扩展点。",
+  "keywords": "置顶,收藏,数据库设计,缓存,权限"
+ },
+ "mianshi/场景题/即时通讯项目中如何查找历史聊天消息.md": {
+  "stem": "即时通讯历史消息查询",
+  "title": "即时通讯项目中如何查找历史聊天消息",
+  "categories": ["面试"],
+  "tags": ["场景题", "IM", "分页"],
+  "description": "场景题：即时通讯项目如何查找历史聊天消息？分析传统 LIMIT 偏移分页在数据变动时产生重复与遗漏的原因，引入游标分页按最后一条消息 ID 或时间戳滚动查询避免重复，并对比常见实现方式与适用场景。",
+  "keywords": "IM,历史消息,游标分页,偏移分页"
+ },
+ "mianshi/场景题/如果有1个G的Map触发扩容如何优化.md": {
+  "stem": "超大Map扩容优化",
+  "title": "超大Map扩容问题优化",
+  "categories": ["面试"],
+  "tags": ["Java", "HashMap", "性能优化"],
+  "description": "场景题：1GB 的大 Map 触发扩容如何优化？分析 HashMap 一次性全量迁移带来的延迟尖刺问题，给出渐进式扩容思路——触发扩容只建新数组，每次 put/get/remove 顺手迁移少量桶摊薄成本，附完整单线程示例实现与并发生产环境讨论。",
+  "keywords": "HashMap,渐进式扩容,延迟尖刺,Redis"
+ },
+ "mianshi/场景题/手机的三种DNS缓存.md": {
+  "stem": "手机的三种DNS缓存",
+  "title": "手机的三种DNS缓存",
+  "categories": ["面试"],
+  "tags": ["DNS", "缓存", "移动端"],
+  "description": "手机的三种 DNS 缓存及其关系：辨析各级缓存的区别与联系，讨论 DNS 缓存是否导致域名 IP 更新不及时，结合实际案例分析手机访问旧服务器的五个原因，从全网络链路视角给出解决办法与 Android/Java 开发者的注意事项。",
+  "keywords": "DNS缓存,移动端,域名解析,网络链路"
+ },
+ "mianshi/场景题/支付宝优惠券事故如何避免.md": {
+  "stem": "支付宝优惠券事故如何避免",
+  "title": "支付宝优惠券事故如何避免",
+  "categories": ["面试"],
+  "tags": ["场景题", "资损防控", "并发"],
+  "description": "场景题：针对支付宝八折优惠券事故，如何避免类似事件再次发生？从产品侧与技术侧两个维度思考：配置校验、灰度发布与熔断预案，数据仓库对账、实时监控与资损防控，并解释数据仓库在事故发现中的作用。",
+  "keywords": "资损防控,优惠券,灰度发布,数据仓库,监控"
+ },
+ "mianshi/场景题/订单30分钟未支付自动释放.md": {
+  "stem": "订单30分钟未支付自动释放",
+  "title": "订单30分钟未支付自动释放",
+  "categories": ["面试"],
+  "tags": ["场景题", "延迟消息", "RocketMQ"],
+  "description": "场景题：订单 30 分钟未支付如何自动释放？讨论延迟消息等实现方案，分析释放逻辑会不会产生并发问题以及如何避免，并解释什么是幂等、幂等在订单状态更新与库存回补中的作用。",
+  "keywords": "订单超时,延迟消息,幂等,并发"
+ },
+ "mianshi/面试题/java基础常见面试题总结-上.md": {
+  "stem": "Java基础面试题总结-上",
+  "title": "java基础常见面试题总结(上)",
+  "categories": ["面试"],
+  "tags": ["Java", "面试", "Java基础"],
+  "description": "Java 基础常见面试题总结（上）：基于 JavaGuide 整理，覆盖 Java 语言特点、Java SE 与 EE、JVM/JDK/JRE 关系、字节码与编译解释并存、基本语法等基础概念与常识，每题配详细解答与延伸阅读链接。",
+  "keywords": "Java面试,JavaGuide,JVM,JDK,字节码"
+ },
+ "mianshi/面试题/jdk14中的record关键字.md": {
+  "stem": "JDK14record关键字",
+  "title": "jdk14中的record关键字",
+  "categories": ["面试"],
+  "tags": ["Java", "record", "不可变性"],
+  "description": "JDK14 record 关键字详解：基本语法与自动生成的成员，紧凑构造器做参数校验、自定义规范构造器、访问器与额外方法、静态工厂与实现接口、局部 record，关键限制与注意点，适用场景及与 Lombok 的对比。",
+  "keywords": "Java,record,JDK14,紧凑构造器,Lombok"
+ },
+ "mianshi/面试题/说说什么是java的不可变性.md": {
+  "stem": "Java不可变性",
+  "title": "说说什么是java的不可变性",
+  "categories": ["面试"],
+  "tags": ["Java", "不可变性", "线程安全"],
+  "description": "说说 Java 的不可变性：为什么需要不可变性，构建不可变类的六条规则，手写完整不可变类代码示例，final 关键字的四个层次，String 与包装类等 JDK 中的不可变类，以及不可变性的局限与应对策略。",
+  "keywords": "Java,不可变性,final,线程安全,String"
+ },
+ "maven/sikll/本地安装jar.md": {
+  "stem": "Maven本地安装jar",
+  "title": "Maven本地安装jar",
+  "categories": ["Java基础"],
+  "tags": ["Maven", "本地仓库"],
+  "description": "Maven 本地安装 jar 包：当仓库拉取不到依赖但手上有 jar 时，用 mvn install:install-file 安装到指定本地仓库，以 aspose-words 为例演示 file、坐标与 localRepositoryPath 等参数。",
+  "keywords": "Maven,install-file,本地仓库,jar"
+ },
+ "mysql/performance/数据库性能优化.md": {
+  "stem": "MySQL数据库性能优化方法",
+  "title": "MySQL数据库性能优化方法",
+  "categories": ["数据库"],
+  "tags": ["MySQL", "性能优化", "索引"],
+  "description": "MySQL 数据库性能优化方法：从开发视角总结 SQL 优化（避免 SELECT *、函数计算、%LIKE、最左匹配等）与库表设计优化（数据类型、冗余字段、索引、分库分表），并扩展配置参数、硬件、日常维护与缓存策略。",
+  "keywords": "MySQL,SQL优化,索引,分库分表,缓存"
+ },
+ "netty/nio.md": {
+  "stem": "NIO基础",
+  "title": "NIO基础",
+  "categories": ["计算机基础"],
+  "tags": ["NIO", "Netty", "网络"],
+  "description": "NIO 基础教程：详解 Channel、Buffer、Selector 三大组件，ByteBuffer 的使用与文件编程（FileChannel、内存映射等），基于 ServerSocketChannel 与 SocketChannel 的网络编程，以及 NIO 与 BIO 的对比，配大量图示与代码示例。",
+  "keywords": "NIO,Channel,Buffer,Selector,Netty"
+ },
+ "product/流程图.md": {
+  "stem": "流程图学习",
+  "title": "流程图学习",
+  "categories": ["行业知识"],
+  "tags": ["产品经理", "流程图", "业务建模"],
+  "description": "产品经理流程图学习：区分业务流程图、功能流程图与页面流程图三类图的定义与作用，说明从 0 到 1 的产品优先画业务流程图，并介绍流程图的组成元素与顺序、选择（二元/多元）、循环三种结构，配图示例。",
+  "keywords": "产品经理,业务流程图,功能流程图,页面流程图"
+ },
+ "python/学习文档/GLM 5-3/README.md": {
+  "stem": "Python3.14教程GLM版",
+  "title": "Python 3.14 中文学习教程（GLM版）",
+  "categories": ["Python"],
+  "tags": ["Python", "教程", "目录"],
+  "description": "Python 3.14 中文学习教程（GLM 版）总目录：介绍教程特点与学习路线图，给出 13 章与附录 A 的章节目录表，说明阅读约定、环境要求与学习建议，是系统学习本系列的入口。",
+  "keywords": "Python3.14,教程,目录,学习路线"
+ },
+ "python/学习文档/GLM 5-3/第01章-初识Python与环境搭建.md": {
+  "stem": "第01章-初识Python与环境搭建",
+  "title": "第 01 章 初识 Python 与环境搭建",
+  "categories": ["Python"],
+  "tags": ["Python", "环境搭建"],
+  "description": "第 01 章初识 Python 与环境搭建：Python 是什么与程序如何运行，安装 Python 3.14，交互式解释器 REPL 与脚本文件两种运行方式，自带 IDLE 开发环境，常见注意事项与小结练习。",
+  "keywords": "Python,环境搭建,REPL,脚本,IDLE"
+ },
+ "python/学习文档/GLM 5-3/第02章-变量与基本数据类型.md": {
+  "stem": "第02章-变量与基本数据类型",
+  "title": "第 02 章 变量与基本数据类型",
+  "categories": ["Python"],
+  "tags": ["Python", "数据类型"],
+  "description": "第 02 章变量与基本数据类型：变量是给数据贴标签的概念，内置类型总览，int、float、str、bool 与 None 详解，类型查询与转换，常见注意事项与练习，打好 Python 数据处理基础。",
+  "keywords": "Python,变量,int,float,str,类型转换"
+ },
+ "python/学习文档/GLM 5-3/第03章-运算符与表达式.md": {
+  "stem": "第03章-运算符与表达式",
+  "title": "第 03 章 运算符与表达式",
+  "categories": ["Python"],
+  "tags": ["Python", "运算符"],
+  "description": "第 03 章运算符与表达式：算术、比较、逻辑、成员与身份、赋值运算符及优先级，结合简易成绩分析综合示例演示表达式用法，附常见注意事项与小结练习。",
+  "keywords": "Python,运算符,表达式,优先级"
+ },
+ "python/学习文档/GLM 5-3/第04章-控制流.md": {
+  "stem": "第04章-控制流",
+  "title": "第 04 章 控制流",
+  "categories": ["Python"],
+  "tags": ["Python", "控制流"],
+  "description": "第 04 章控制流：缩进与代码块，if 分支，while 与 for 循环及 range，break/continue 与循环 else 子句，match 结构化模式匹配，嵌套循环，猜数字游戏综合示例与练习。",
+  "keywords": "Python,控制流,循环,match,分支"
+ },
+ "python/学习文档/GLM 5-3/第05章-核心数据结构.md": {
+  "stem": "第05章-核心数据结构",
+  "title": "第 05 章 核心数据结构",
+  "categories": ["Python"],
+  "tags": ["Python", "数据结构"],
+  "description": "第 05 章核心数据结构：四大容器速览，list、tuple、set、dict 详解，推导式，可变性引用与拷贝陷阱，del 语句，学生成绩统计综合示例与小结练习。",
+  "keywords": "Python,list,tuple,set,dict,推导式"
+ },
+ "python/学习文档/GLM 5-3/第06章-函数.md": {
+  "stem": "第06章-函数",
+  "title": "第 06 章 函数",
+  "categories": ["Python"],
+  "tags": ["Python", "函数"],
+  "description": "第 06 章函数：为什么需要函数，参数与返回值，参数体系全解，作用域与 LEGB 规则，lambda 表达式，函数是一等公民，文档字符串，类型注解与 Python 3.14 迟延求值，可配置评分器综合示例。",
+  "keywords": "Python,函数,参数,LEGB,lambda,类型注解"
+ },
+ "python/学习文档/GLM 5-3/第07章-模块与包.md": {
+  "stem": "第07章-模块与包",
+  "title": "第 07 章 模块与包",
+  "categories": ["Python"],
+  "tags": ["Python", "模块"],
+  "description": "第 07 章模块与包：import 四种写法，模块搜索路径与只导入一次机制，__name__ 的双面身份，dir 与 help 探索，标准库与包组织，相对导入，虚拟环境与 pip，小型工具包综合示例。",
+  "keywords": "Python,模块,包,import,pip,虚拟环境"
+ },
+ "python/学习文档/GLM 5-3/第08章-面向对象编程.md": {
+  "stem": "第08章-面向对象编程",
+  "title": "第 08 章 面向对象编程",
+  "categories": ["Python"],
+  "tags": ["Python", "OOP"],
+  "description": "第 08 章面向对象编程：从数据加行为到类，类定义与 __init__，实例变量与类变量，继承，魔术方法与 Python 协议，私有性约定与 property，dataclass 数据类，图书管理综合示例。",
+  "keywords": "Python,面向对象,类,继承,魔术方法,dataclass"
+ },
+ "python/学习文档/GLM 5-3/第09章-异常处理.md": {
+  "stem": "第09章-异常处理",
+  "title": "第 09 章 异常处理",
+  "categories": ["Python"],
+  "tags": ["Python", "异常"],
+  "description": "第 09 章异常处理：两种出错的区别，try/except 捕获与 else/finally 完整结构，常见内置异常，raise 与自定义异常类，异常组与添加备注，处理异常的正确姿势，健壮输入循环综合示例。",
+  "keywords": "Python,异常,try,except,raise,异常组"
+ },
+ "python/学习文档/GLM 5-3/第10章-文件与IO.md": {
+  "stem": "第10章-文件与IO",
+  "title": "第 10 章 文件与 IO",
+  "categories": ["Python"],
+  "tags": ["Python", "文件IO"],
+  "description": "第 10 章文件与 IO：文件对象与打开关闭，文件模式与编码，四种读文件方式与写缓冲，pathlib 路径操作，json 与 csv 存取，Python 3.14 新增 Zstandard 压缩，通讯录管理综合示例。",
+  "keywords": "Python,文件IO,pathlib,json,csv,Zstandard"
+ },
+ "python/学习文档/GLM 5-3/第11章-标准库概览.md": {
+  "stem": "第11章-标准库概览",
+  "title": "第 11 章 标准库概览",
+  "categories": ["Python"],
+  "tags": ["Python", "标准库"],
+  "description": "第 11 章标准库概览：标准库地图，os/sys、shutil/glob、math/random/statistics、datetime/time、collections、itertools、re 正则、logging、argparse、urllib 与 decimal 精确数值，探索陌生模块的方法。",
+  "keywords": "Python,标准库,os,re,logging,argparse"
+ },
+ "python/学习文档/GLM 5-3/第12章-进阶特性.md": {
+  "stem": "第12章-进阶特性",
+  "title": "第 12 章 进阶特性",
+  "categories": ["Python"],
+  "tags": ["Python", "进阶"],
+  "description": "第 12 章进阶特性：迭代器与生成器，装饰器，上下文管理器与 with 的背后，Python 3.14 新增 t-string 模板字符串、多解释器与远程调试接口，asyncio 异步编程一瞥，带日志与计时的数据管道综合示例。",
+  "keywords": "Python,迭代器,生成器,装饰器,t-string,asyncio"
+ },
+ "python/学习文档/GLM 5-3/第13章-Python3.14新特性专题.md": {
+  "stem": "第13章-Python3.14新特性专题",
+  "title": "第 13 章 Python 3.14 新特性专题",
+  "categories": ["Python"],
+  "tags": ["Python", "新特性"],
+  "description": "第 13 章 Python 3.14 新特性专题：新特性速览总表，语言层变化详解，解释器与性能提升，标准库与工具链，发布与平台形态，C API 嵌入了解，版本特性时间线与 3.13 到 3.14 迁移注意事项。",
+  "keywords": "Python3.14,新特性,迁移,性能"
+ },
+ "python/学习文档/GLM 5-3/附录A-常见错误速查与学习资源.md": {
+  "stem": "附录A-常见错误速查与学习资源",
+  "title": "附录 A 常见错误速查与学习资源",
+  "categories": ["Python"],
+  "tags": ["Python", "速查"],
+  "description": "附录 A 常见错误速查与学习资源：高频报错速查表，读 Traceback 的正确姿势，基础调试方法，PEP 8 编码规范精要，官方文档导航，进阶学习路线与推荐资源清单，遇到问题的排查顺序。",
+  "keywords": "Python,报错速查,Traceback,调试,PEP8"
+ },
+ "python/学习文档/Kimi/python-3.14-tutorial.md": {
+  "stem": "Python3.14教程Kimi版",
+  "title": "Python 3.14 学习教程（Kimi版）",
+  "categories": ["Python"],
+  "tags": ["Python", "教程", "AI生成"],
+  "description": "Python 3.14 学习教程（Kimi 版）：单文件完整教程共 15 章，从环境准备、数据类型、控制流、函数、模块到数据结构进阶、文件操作、异常、面向对象、迭代器生成器、标准库精选、3.14 新特性专题与浮点数陷阱附录，配 mermaid 图示。",
+  "keywords": "Python3.14,教程,Kimi,浮点数,新特性"
+ },
+ "python/学习文档/chatgpt/Python-3.14-学习教程.md": {
+  "stem": "Python3.14教程ChatGPT版",
+  "title": "Python 3.14 学习教程（ChatGPT版）",
+  "categories": ["Python"],
+  "tags": ["Python", "教程", "AI生成"],
+  "description": "Python 3.14 学习教程（ChatGPT 版）：从安装与虚拟环境到程序基本形状、数据变量、容器、控制流、函数与类型注解、模块与命令行程序、文件与 JSON、异常、面向对象、生成器装饰器、标准库与并发、3.14 新特性，以命令行待办事项程序实战收尾。",
+  "keywords": "Python3.14,教程,ChatGPT,待办事项,实战"
+ },
+ "python/ai生成的学习计划/chatgpt/Python基础学习计划_9周.md": {
+  "stem": "Python基础学习计划9周ChatGPT版",
+  "title": "Python基础学习计划（9周·ChatGPT版）",
+  "categories": ["Python"],
+  "tags": ["Python", "学习计划", "AI生成"],
+  "description": "Python 基础学习计划（9 周·ChatGPT 版）：每日 90 分钟节奏，从环境语法、变量类型、运算符分支、循环、字符串列表到元组字典集合、函数模块、文件异常、面向对象、标准库与综合项目，附进度追踪表、结业自测清单与计划调整规则。",
+  "keywords": "Python,学习计划,9周,进度追踪"
+ },
+ "python/ai生成的学习计划/kimi/Python基础学习计划.md": {
+  "stem": "Python基础学习计划Kimi版",
+  "title": "Python基础学习计划（9周·Kimi版）",
+  "categories": ["Python"],
+  "tags": ["Python", "学习计划", "AI生成"],
+  "description": "Python 基础学习计划（9 周·Kimi 版）：给出每日 90 分钟时间分配模板与总体学习路线图，逐周拆解详细计划与进度追踪总表，并附学习建议，适合初学者按计划系统推进 Python 基础。",
+  "keywords": "Python,学习计划,Kimi,路线图"
+ },
+ "python/study/day1/README.md": {
+  "stem": "第一个Python程序",
+  "title": "第一个Python程序",
+  "categories": ["Python"],
+  "tags": ["Python", "入门"],
+  "description": "Python 学习第一天：编写第一个程序 print 输出 Hello World，认识 .py 后缀规范、print 输出作用与 # 注释，记录程序顺序执行、区分大小写、语句不需要分号三条注意事项。",
+  "keywords": "Python,入门,HelloWorld,print,注释"
+ },
+ "Redis/Redis常用命令与配置指南.md": {
+  "stem": "Redis常用命令与配置指南",
+  "title": "Redis 常用命令、安装与配置指南",
+  "categories": ["数据库"],
+  "tags": ["Redis", "命令", "配置"],
+  "description": "Redis 常用命令、安装与配置指南：Ubuntu 安装 Redis 教程，按数据类型分类整理常用命令，解读常用配置项，实战配置允许远程访问，附配置文件修改与生效方式。",
+  "keywords": "Redis,Ubuntu,命令,配置,远程访问"
+ },
+ "Redis/SpringBoot整合Redis实战指南.md": {
+  "stem": "SpringBoot整合Redis实战指南",
+  "title": "Spring Boot 整合 Redis 实战指南",
+  "categories": ["数据库"],
+  "tags": ["Redis", "SpringBoot", "缓存"],
+  "description": "Spring Boot 整合 Redis 实战指南：从快速开始与核心配置讲起，覆盖序列化、RedisTemplate 五大类型操作、注解式缓存、缓存三大经典问题、分布式锁、限流、排行榜、消息与延迟队列、Session 共享、Lua 脚本、哨兵集群、多数据源与 Testcontainers 集成测试等 23 个专题。",
+  "keywords": "Redis,SpringBoot,缓存,分布式锁,Redisson"
+ },
+ "RocketMQ/MQ简介.md": {
+  "stem": "MQ简介",
+  "title": "MQ简介",
+  "categories": ["Java基础"],
+  "tags": ["消息队列", "RocketMQ", "削峰"],
+  "description": "消息队列 MQ 简介：MQ 的基本概念与限流削峰、异步解耦、数据收集三大用途，对比 ActiveMQ、RabbitMQ、Kafka、RocketMQ 常见产品特点，并介绍 JMS、STOMP、AMQP、MQTT 等常见消息协议。",
+  "keywords": "MQ,消息队列,削峰,解耦,Kafka,RabbitMQ"
+ },
+ "RocketMQ/RocketMQ简介.md": {
+  "stem": "RocketMQ简介",
+  "title": "RocketMQ简介",
+  "categories": ["Java基础"],
+  "tags": ["RocketMQ", "消息队列", "NameServer"],
+  "description": "RocketMQ 简介：消息、主题 Topic、标签 Tag、队列与消息标识等基本概念，生产者、消费者、消费者组、Broker、NameServer 五大角色的系统架构与完整工作流程，是上手 RocketMQ 的第一课。",
+  "keywords": "RocketMQ,Topic,Tag,Broker,NameServer"
+ },
+ "RocketMQ/RocketMQ实战.md": {
+  "stem": "RocketMQ实战",
+  "title": "RocketMQ实战",
+  "categories": ["Java基础"],
+  "tags": ["RocketMQ", "SpringBoot", "消息队列"],
+  "description": "RocketMQ 实战：Spring Boot 原生方式与 starter 两种集成，同步、异步、单向、延迟、批量、顺序与带标签过滤消息的发送，Topic 与 Tag 的选择、消息 key、重复消费问题、消息重试与死信处理，以及两种消费模式对比。",
+  "keywords": "RocketMQ,SpringBoot,延迟消息,顺序消息,死信"
+ },
+ "RocketMQ/消息消费的一些常见问题.md": {
+  "stem": "RocketMQ消息消费常见问题",
+  "title": "RocketMQ消息消费常见问题",
+  "categories": ["Java基础"],
+  "tags": ["RocketMQ", "消息丢失", "可靠性"],
+  "description": "RocketMQ 消息消费常见问题：如何确保消息不丢失——生产者同步发送加本地消息表、消费者更新状态、定时任务补偿、同步刷盘、主备集群与消息轨迹追踪；以及消息堆积的定义、生产消费速率差本质与六类常见成因。",
+  "keywords": "RocketMQ,消息丢失,消息堆积,同步刷盘,消息轨迹"
+ },
+ "WebSocket/day1/问题引入.md": {
+  "stem": "WebSocket问题引入",
+  "title": "WebSocket消息推送问题引入",
+  "categories": ["计算机基础"],
+  "tags": ["WebSocket", "网络", "消息推送"],
+  "description": "WebSocket 入门问题引入：服务器如何主动推送消息给浏览器？HTTP 请求响应模型为何不适用，对比轮询、SSE 与 WebSocket 三种常见消息推送方式的原理与差异，引出 WebSocket 全双工通信的必要性。",
+  "keywords": "WebSocket,消息推送,轮询,SSE,HTTP"
+ },
+ "windows/windows的使用技巧/windows的命令启动.md": {
+  "stem": "Windows的命令启动",
+  "title": "Windows的命令启动",
+  "categories": ["计算机基础"],
+  "tags": ["Windows", "运行命令"],
+  "description": "Windows 使用小技巧：运行 services.msc 命令快速打开 Windows 服务管理窗口，配截图演示操作步骤，方便快速查看与管理系统服务。",
+  "keywords": "Windows,services.msc,运行命令,服务管理"
+ },
+ "操作系统/用户态和内核态之间的切换/用户态与内核态切换详解.md": {
+  "stem": "用户态与内核态切换详解",
+  "title": "用户态与内核态：切换机制、开销与Java程序全生命周期分析",
+  "categories": ["计算机基础"],
+  "tags": ["操作系统", "内核", "JVM"],
+  "description": "用户态与内核态切换详解：为什么 CPU 要分两种模式与硬件特权级基础，系统调用、异常、中断三条入口，x86-64 Linux 一次系统调用的完整过程与开销分析，执行 Java 程序的全生命周期视角，附常见误区与一页速查。",
+  "keywords": "操作系统,用户态,内核态,系统调用,特权级"
+ },
+ "work/README.md": {
+  "stem": "MyBatis-Plus链式查询",
+  "title": "Mybatis-Plus中链式查询and()、or()、like()同时使用",
+  "categories": ["Java基础"],
+  "tags": ["MyBatis-Plus", "条件构造器", "Java"],
+  "description": "MyBatis-Plus 链式查询实战：搭建数据库测试环境与 Spring Boot 工程，重点讲解 like、likeLeft、likeRight 模糊查询的用法与区别，以及 and()、or() 等条件构造器的组合技巧，解决多条件链式拼接的困惑。",
+  "keywords": "MyBatis-Plus,链式查询,like,条件构造器"
+ },
+ "work/enjoy/README.md": {
+  "stem": "Enjoy模板引擎语法案例",
+  "title": "enjoy模版引擎相关语法及使用案例",
+  "categories": ["Java基础"],
+  "tags": ["Enjoy", "JFinal", "模板引擎"],
+  "description": "Enjoy 模板引擎语法及使用案例：字符串分割、三目运算符与 Enjoy 在实际框架中的应用三个典型场景，配代码示例帮助快速上手 JFinal 内置的这款模板引擎。",
+  "keywords": "Enjoy,JFinal,模板引擎,字符串分割"
+ },
+ "work/enjoy/enjoy常见场景手册.md": {
+  "stem": "Enjoy模板引擎场景手册",
+  "title": "Enjoy 模板引擎常见场景语法速查",
+  "categories": ["Java基础"],
+  "tags": ["Enjoy", "模板引擎", "语法速查"],
+  "description": "Enjoy 模板引擎常见场景语法速查：基础输出与空值处理、字符串操作、数字布尔类型转换、对象集合 Map、条件循环、变量作用域、模板复用布局、格式化安全输出、扩展能力、引擎配置、SQL 模板附录与易错点速查共 14 个专题。",
+  "keywords": "Enjoy,语法速查,SQL模板,模板引擎"
+ },
+ "work/idea使用过程中的问题.md": {
+  "stem": "IDEA使用技巧",
+  "title": "IDEA使用技巧",
+  "categories": ["Java基础"],
+  "tags": ["IDEA", "快捷键", "效率"],
+  "description": "IDEA 使用过程中遇到的问题：自定义 Ctrl+D 快速删除行、Ctrl+Alt+向下复制行脱离鼠标，以及 IDEA 连接 MySQL 时 enabledTLSProtocols 导致握手终止报错的排查，配截图说明。",
+  "keywords": "IDEA,快捷键,MySQL连接,TLS"
+ },
+ "work/IVD和LDT的区别.md": {
+  "stem": "IVD和LDT的区别",
+  "title": "IVD和LDT的区别",
+  "categories": ["行业知识"],
+  "tags": ["医学", "IVD", "LDT"],
+  "description": "IVD 与 LDT 的区别：基本定义、肿瘤基因检测举例、NGS 肿瘤检测领域的差异、容易混淆的关系、中国语境下的监管现状与对基因检测公司的影响，帮助理解体外诊断与实验室自建检测的业务边界。",
+  "keywords": "IVD,LDT,体外诊断,NGS,基因检测"
+ },
+ "work/question/JWT + Redis黑名单 实现分布式session存储.md": {
+  "stem": "JWT-Redis黑名单分布式Session",
+  "title": "JWT + Redis黑名单 实现分布式session存储",
+  "categories": ["Java基础"],
+  "tags": ["JWT", "Redis", "Session"],
+  "description": "分布式 Session 存储三种方案：Redis 分布式 Session（Spring Session）与无状态 JWT 的原理优缺点，重点推荐 JWT 加 Redis 黑名单的现代方案，覆盖登录、校验、登出踢人逻辑，并给出整合 Spring Security 的全套代码与测试方法。",
+  "keywords": "JWT,Redis,黑名单,分布式Session,SpringSecurity"
+ },
+ "work/question/README.md": {
+  "stem": "事务与锁的实际应用",
+  "title": "事务+锁 的实际应用",
+  "categories": ["Java基础"],
+  "tags": ["事务", "锁", "并发"],
+  "description": "事务加锁的实际应用：以控制每个用户只能创建一个私有空间为业务，讲解 String.intern() 保证锁唯一性与 Spring 编程式事务，分析声明式事务提交时机导致的重复创建问题与常量池内存风险，给出 ConcurrentHashMap 分段锁优化方案。",
+  "keywords": "事务,锁,intern,编程式事务,分段锁"
+ },
+ "work/question/场景问题.md": {
+  "stem": "场景问题-接口调用重试",
+  "title": "场景问题：接口调用重试",
+  "categories": ["Java基础"],
+  "tags": ["重试", "指数退避", "guava-retrying"],
+  "description": "如何进行接口调用重试：从最简单的 while 循环到 guava-retrying 第三方库灵活定义重试规则，重点解释降幂重试（指数退避）的原理、随机抖动 Jitter 与避免请求风暴雪崩效应，附常见应用场景。",
+  "keywords": "接口重试,guava-retrying,指数退避,Jitter"
+ },
+ "work/solid/实体瘤报告逻辑记录.md": {
+  "stem": "实体瘤报告逻辑记录",
+  "title": "实体瘤报告逻辑记录",
+  "categories": ["行业知识"],
+  "tags": ["实体瘤", "基因检测", "变异分级"],
+  "description": "实体瘤报告逻辑记录：检测结果解读的基因变异分类计算不带免疫，只有靶药与诊断预后，A、B 级药物认定一类变异、C、D 级认定二类变异；变异结果汇总按有无对照样本区分体系与胚系变异，并携带免疫逻辑计算变异等级。",
+  "keywords": "实体瘤,变异分级,胚系变异,体系变异"
+ },
+ "work/solid/肿瘤领域的一些名词.md": {
+  "stem": "肿瘤领域名词解释",
+  "title": "肿瘤领域的一些名词",
+  "categories": ["行业知识"],
+  "tags": ["肿瘤", "医学", "术语"],
+  "description": "肿瘤领域名词解释：药物敏感性的正相关、负相关与超进展相关分别代表什么含义，免疫治疗是干什么的，癌症治疗的四大支柱，以及诊断与预后的概念，帮助开发者理解基因检测报告的业务术语。",
+  "keywords": "肿瘤,药物敏感性,免疫治疗,超进展"
+ },
+ "work/医学知识.md": {
+  "stem": "医学知识",
+  "title": "医学知识",
+  "categories": ["行业知识"],
+  "tags": ["医学", "TNM分期", "肺癌"],
+  "description": "医学知识笔记：临床 TNM 分期、分子分型、肺癌胸外科与呼吸科两大重点科室的诊疗机会点、实体瘤报告里的一些规则与什么是生物标志物，为基因检测业务开发积累行业知识。",
+  "keywords": "医学,TNM分期,分子分型,肺癌,生物标志物"
+ },
+ "work/基因检测行业相关内容学习.md": {
+  "stem": "基因检测行业相关内容学习",
+  "title": "基因检测行业相关内容学习",
+  "categories": ["行业知识"],
+  "tags": ["基因检测", "CNV", "医学"],
+  "description": "基因检测行业相关内容学习：什么是 CNV 拷贝数变异、什么是 CNV Segment，以及为什么报告不直接写基因而写 Segment，从报告开发视角理解 NGS 检测的数据表达逻辑。",
+  "keywords": "基因检测,CNV,Segment,NGS"
+ },
+ "work/实体瘤报告检测中的一些概念.md": {
+  "stem": "实体瘤报告检测概念",
+  "title": "实体瘤报告检测中的一些概念",
+  "categories": ["行业知识"],
+  "tags": ["实体瘤", "基因检测", "医学"],
+  "description": "实体瘤报告检测中的一些概念：基因突变的四大变异类型 SNV、INDEL、CNV、FUSION，以及 cnv_segment 的含义，帮助理解基因检测报告中变异的基本概念与数据组织方式。",
+  "keywords": "实体瘤,SNV,INDEL,CNV,FUSION"
+ },
+ "work/工作心得.md": {
+  "stem": "工作心得",
+  "title": "工作心得体会",
+  "categories": ["随笔"],
+  "tags": ["工作心得", "职场", "效率"],
+  "description": "工作心得与编程经验：技术选型、效率提升、业务理解、团队协作与开发规范等 25 条职场思考，加上少用 beanCopy、避免 MySQL 默认值、先回顾再测试、多表拆单表查询等 9 条编程经验，倡导简单与可维护性优先。",
+  "keywords": "工作心得,编程经验,可维护性,ToB"
+ },
+ "work/管理团队.md": {
+  "stem": "管理团队",
+  "title": "团队管理",
+  "categories": ["随笔"],
+  "tags": ["团队管理", "职场"],
+  "description": "管理团队的一些思考：现有任务评估的弊端、任务分配后如何评估个人绩效，以及可以在开会时分享的一些好经验，探索小型开发团队的任务分配与绩效管理方法。",
+  "keywords": "团队管理,任务分配,绩效评估"
+ },
+ "work/系统数据迁移.md": {
+  "stem": "Windows系统数据迁移方案",
+  "title": "windows系统数据迁移可行方案",
+  "categories": ["计算机基础"],
+  "tags": ["Windows", "数据迁移"],
+  "description": "换电脑时 Windows 系统数据迁移可行方案：推荐易我电脑迁移一键迁移文件软件设置与账号，替代方案磁盘克隆适合硬件相近的整机替换，指出跨 CPU 平台克隆的蓝屏风险，附方案对比表与备份提醒。",
+  "keywords": "Windows,系统迁移,克隆,EaseUS"
+ },
+ "work/记录新报告品系统遇到的问题.md": {
+  "stem": "新报告品系统问题记录",
+  "title": "记录新报告品系统遇到的问题",
+  "categories": ["行业知识"],
+  "tags": ["报告系统", "问题记录", "工作"],
+  "description": "记录新报告品系统遇到的问题：报告审核与邮件发送解耦为异步任务避免相互影响，content-type 改为 application/pdf 解决手机端打不开报告，组件复用避免多份副本漏改，以及组件数据按客户隔离带来的效率问题反思。",
+  "keywords": "报告系统,邮件发送,content-type,组件复用"
+ },
+ "个人日记/20260714.md": {
+  "stem": "日记",
+  "title": "2026-07-14 日记",
+  "categories": ["随笔"],
+  "tags": ["日记", "工作心得"],
+  "description": "2026 年 7 月 14 日工作日记：做了结直肠癌指南版的模版迁移工作，体会到模版迁移一定要考虑产品特性、有自己的思考，不能完全医学组说什么就是什么，有些逻辑让她们来定可能是不合理的。",
+  "keywords": "日记,模版迁移,产品思考"
+ },
+ "个人日记/2026年10月11日：.md": {
+  "stem": "日记",
+  "title": "2026年10月11日",
+  "categories": ["随笔"],
+  "tags": ["日记", "生活"],
+  "description": "2026 年 10 月 11 日生活日记：记录休息日的时间安排——起床洗漱、刷短视频、九点五十一到十一点学习 Python、买菜做饭与吃饭，简单真实的日常记录。",
+  "keywords": "日记,生活,时间记录"
+ },
+ "个人日记/随心记.md": {
+  "stem": "随心记",
+  "title": "随心记",
+  "categories": ["随笔"],
+  "tags": ["随笔", "编程语言", "思考"],
+  "description": "随心记：编程语言为什么大多数操作设计为前闭后开区间？个人理解是让 substring 拼接恒等于原串，AI 答复引用 Dijkstra 的 EWD 831，阐述区间长度直观、无缝拼接、自然空区间、契合 0 起始索引与尾后迭代器五大优势。",
+  "keywords": "前闭后开,区间,Dijkstra,substring"
+ }
+}

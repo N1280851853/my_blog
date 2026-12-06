@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 365" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="arrT" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#475569"/>
+    </marker>
+    <marker id="arrTo" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#D97706"/>
+    </marker>
+  </defs>
+  <rect width="940" height="365" fill="#FFFFFF"/>
+  <text x="20" y="38" font-size="19" font-weight="bold" fill="#1F2937">框架控制的工具调用循环（默认模式）</text>
+  <text x="20" y="60" font-size="12" fill="#64748B">ChatClient 自动注册的 ToolCallingAdvisor + ToolCallingManager 完成「调用 - 执行 - 回传」循环</text>
+
+  <!-- 顶行 -->
+  <rect x="20" y="90" width="140" height="70" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="90" y="120" font-size="14" font-weight="bold" fill="#1F2937" text-anchor="middle">用户提问</text>
+  <text x="90" y="142" font-size="11" fill="#475569" text-anchor="middle">"北京今天几度？"</text>
+
+  <line x1="160" y1="125" x2="196" y2="125" stroke="#475569" stroke-width="2" marker-end="url(#arrT)"/>
+
+  <rect x="200" y="90" width="190" height="70" rx="10" fill="#F0F9E8" stroke="#6DB33F" stroke-width="1.5"/>
+  <text x="295" y="116" font-size="14" font-weight="bold" fill="#1F2937" text-anchor="middle">ChatClient</text>
+  <text x="295" y="136" font-size="11" fill="#475569" text-anchor="middle">自动注册 ToolCallingAdvisor</text>
+  <text x="295" y="152" font-size="11" fill="#475569" text-anchor="middle">请求携带工具清单 schema</text>
+
+  <line x1="390" y1="125" x2="436" y2="125" stroke="#475569" stroke-width="2" marker-end="url(#arrT)"/>
+
+  <rect x="440" y="90" width="160" height="70" rx="14" fill="#1F2937"/>
+  <text x="520" y="122" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ChatModel / LLM</text>
+  <text x="520" y="142" font-size="11" fill="#CBD5E1" text-anchor="middle">看到工具 schema</text>
+
+  <line x1="600" y1="125" x2="756" y2="125" stroke="#475569" stroke-width="2" marker-end="url(#arrT)"/>
+  <text x="678" y="112" font-size="12" fill="#475569" text-anchor="middle">④ 综合工具结果生成回答</text>
+
+  <rect x="760" y="90" width="160" height="70" rx="10" fill="#F0F9E8" stroke="#4A8A2A" stroke-width="1.5"/>
+  <text x="840" y="120" font-size="14" font-weight="bold" fill="#1F2937" text-anchor="middle">最终答案</text>
+  <text x="840" y="142" font-size="11" fill="#475569" text-anchor="middle">"北京今天 28 度"</text>
+
+  <!-- ① 模型返回 tool call -->
+  <line x1="520" y1="160" x2="520" y2="206" stroke="#D97706" stroke-width="2" marker-end="url(#arrTo)"/>
+  <text x="530" y="185" font-size="12" fill="#92400E">① 模型返回 tool call（工具名 + 参数）</text>
+
+  <!-- ToolCallingManager 循环盒 -->
+  <rect x="200" y="210" width="400" height="100" rx="10" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <text x="215" y="236" font-size="14" font-weight="bold" fill="#92400E">ToolCallingManager（框架自动执行）</text>
+  <text x="215" y="262" font-size="12.5" fill="#1F2937">② 解析 tool call → 调用 @Tool 标注的方法（本地/HTTP）</text>
+  <text x="215" y="284" font-size="12" fill="#475569">方法：getCurrentWeather(city="北京")　返回：{"temp":28}</text>
+
+  <!-- ③ 结果回传 -->
+  <path d="M600,230 C645,230 645,125 606,125" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arrTo)"/>
+  <text x="655" y="185" font-size="12" fill="#92400E">③ 工具结果作为</text>
+  <text x="655" y="203" font-size="12" fill="#92400E">ToolResponseMessage 回传</text>
+
+  <!-- 底部说明 -->
+  <rect x="20" y="322" width="900" height="34" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="470" y="344" font-size="12.5" fill="#334155" text-anchor="middle">循环可多轮：模型可连续调用多个工具，直到不再发起 tool call、给出最终文本为止</text>
+</svg>

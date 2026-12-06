@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <title>常见操作的开销数量级（对数刻度）</title>
+  <rect width="760" height="400" fill="#FFFFFF"/>
+  <text x="380" y="30" text-anchor="middle" font-size="17" font-weight="600" fill="#2C2C2A">常见操作的开销数量级（对数刻度，现代 x86 Linux）</text>
+
+  <rect x="180" y="44" width="10" height="10" fill="#185FA5"/>
+  <text x="196" y="53" font-size="11" fill="#5F5E5A">纯用户态</text>
+  <rect x="270" y="44" width="10" height="10" fill="#993C1D"/>
+  <text x="286" y="53" font-size="11" fill="#5F5E5A">进入内核</text>
+  <rect x="360" y="44" width="10" height="10" fill="#888780"/>
+  <text x="376" y="53" font-size="11" fill="#5F5E5A">硬件主导</text>
+
+  <text x="165" y="91" text-anchor="end" dominant-baseline="central" font-size="12" fill="#2C2C2A">普通函数调用</text>
+  <rect x="180" y="80" width="64" height="22" rx="3" fill="#185FA5"/>
+  <text x="252" y="91" dominant-baseline="central" font-size="12" fill="#444441">≈ 1 ns</text>
+
+  <text x="165" y="135" text-anchor="end" dominant-baseline="central" font-size="12" fill="#2C2C2A">vDSO 读时钟</text>
+  <rect x="180" y="124" width="211" height="22" rx="3" fill="#185FA5"/>
+  <text x="399" y="135" dominant-baseline="central" font-size="12" fill="#444441">≈ 30 ns（不切模式）</text>
+
+  <text x="165" y="179" text-anchor="end" dominant-baseline="central" font-size="12" fill="#2C2C2A">系统调用 getpid</text>
+  <rect x="180" y="168" width="294" height="22" rx="3" fill="#993C1D"/>
+  <text x="482" y="179" dominant-baseline="central" font-size="12" fill="#444441">≈ 200 ns</text>
+
+  <text x="165" y="223" text-anchor="end" dominant-baseline="central" font-size="12" fill="#2C2C2A">系统调用（KPTI）</text>
+  <rect x="180" y="212" width="342" height="22" rx="3" fill="#993C1D"/>
+  <text x="530" y="223" dominant-baseline="central" font-size="12" fill="#444441">≈ 600 ns</text>
+
+  <text x="165" y="267" text-anchor="end" dominant-baseline="central" font-size="12" fill="#2C2C2A">缺页异常 minor</text>
+  <rect x="180" y="256" width="364" height="22" rx="3" fill="#993C1D"/>
+  <text x="552" y="267" dominant-baseline="central" font-size="12" fill="#444441">≈ 1 μs</text>
+
+  <text x="165" y="311" text-anchor="end" dominant-baseline="central" font-size="12" fill="#2C2C2A">线程上下文切换</text>
+  <rect x="180" y="300" width="412" height="22" rx="3" fill="#993C1D"/>
+  <text x="600" y="311" dominant-baseline="central" font-size="12" fill="#444441">≈ 3 μs</text>
+
+  <text x="165" y="355" text-anchor="end" dominant-baseline="central" font-size="12" fill="#2C2C2A">SSD 一次 read</text>
+  <rect x="180" y="344" width="564" height="22" rx="3" fill="#888780"/>
+  <text x="380" y="382" text-anchor="middle" font-size="11" fill="#5F5E5A">对数刻度：每向右一格 ≈ 10 倍；阻塞型调用（磁盘 / 锁）还会叠加调度等待时间</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <rect width="920" height="400" fill="#FFFFFF"/>
+  <text x="30" y="38" font-size="19" font-weight="bold" fill="#1F2937">ChatModel 核心类型体系（请求 → 响应）</text>
+  <text x="30" y="60" font-size="12" fill="#64748B">Prompt 打包消息与选项交给模型；ChatResponse 以 Generation 列表承载候选结果，元数据携带 token 用量</text>
+
+  <!-- Prompt -->
+  <rect x="30" y="85" width="250" height="215" rx="10" fill="#F0F9E8" stroke="#6DB33F" stroke-width="1.5"/>
+  <rect x="50" y="100" width="120" height="28" rx="6" fill="#6DB33F"/>
+  <text x="110" y="119" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Prompt</text>
+  <text x="50" y="152" font-size="12.5" fill="#1F2937">implements ModelRequest&lt;List&lt;Message&gt;&gt;</text>
+  <text x="50" y="182" font-size="12.5" fill="#1F2937">• List&lt;Message&gt; messages</text>
+  <text x="50" y="204" font-size="12" fill="#475569">　（getInstructions()）</text>
+  <text x="50" y="228" font-size="12.5" fill="#1F2937">• ChatOptions modelOptions</text>
+  <text x="50" y="250" font-size="12" fill="#475569">　运行时选项，覆盖启动配置</text>
+  <text x="50" y="276" font-size="12" fill="#475569">2.0 新增 getUserMessage() 等</text>
+  <text x="50" y="294" font-size="12" fill="#475569">便利取用方法</text>
+
+  <!-- ChatModel -->
+  <rect x="340" y="150" width="220" height="90" rx="14" fill="#1F2937"/>
+  <text x="450" y="185" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ChatModel</text>
+  <text x="450" y="208" font-size="11.5" fill="#CBD5E1" text-anchor="middle">call(Prompt) → ChatResponse</text>
+  <text x="450" y="226" font-size="11.5" fill="#CBD5E1" text-anchor="middle">stream(Prompt) → Flux&lt;ChatResponse&gt;</text>
+
+  <!-- ChatResponse -->
+  <rect x="630" y="85" width="260" height="215" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="650" y="100" width="150" height="28" rx="6" fill="#2563EB"/>
+  <text x="725" y="119" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ChatResponse</text>
+  <text x="650" y="152" font-size="12.5" fill="#1F2937">implements ModelResponse&lt;Generation&gt;</text>
+  <text x="650" y="182" font-size="12.5" fill="#1F2937">• ChatResponseMetadata</text>
+  <text x="650" y="204" font-size="12" fill="#475569">　token 用量 / 模型信息 / 结束原因</text>
+  <text x="650" y="228" font-size="12.5" fill="#1F2937">• List&lt;Generation&gt; getResults()</text>
+  <text x="650" y="250" font-size="12" fill="#475569">　getResult() 取第一条候选</text>
+
+  <!-- Generation 子盒 -->
+  <rect x="650" y="262" width="220" height="30" rx="6" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="760" y="282" font-size="12" fill="#1F2937" text-anchor="middle">Generation（一条候选结果）</text>
+  <text x="650" y="312" font-size="11.5" fill="#475569">├ getOutput() → AssistantMessage（正文）</text>
+  <text x="650" y="330" font-size="11.5" fill="#475569">└ getMetadata() → ChatGenerationMetadata</text>
+
+  <!-- 箭头 -->
+  <line x1="282" y1="190" x2="336" y2="190" stroke="#475569" stroke-width="2"/>
+  <path d="M331,185 L341,190 L331,195 z" fill="#475569"/>
+  <line x1="562" y1="190" x2="626" y2="190" stroke="#475569" stroke-width="2"/>
+  <path d="M621,185 L631,190 L621,195 z" fill="#475569"/>
+  <text x="309" y="180" font-size="11" fill="#475569" text-anchor="middle">输入</text>
+  <text x="594" y="180" font-size="11" fill="#475569" text-anchor="middle">返回</text>
+
+  <rect x="30" y="330" width="860" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="460" y="351" font-size="12.5" fill="#334155" text-anchor="middle">低层 API 口诀：Prompt 装"消息 + 选项"，ChatResponse 拆"元数据 + 候选列表"；流式只是把一次性返回改为 Flux&lt;ChatResponse&gt; 逐块推送</text>
+  <text x="460" y="371" font-size="12.5" fill="#334155" text-anchor="middle">ChatClient 高层 API 封装了这整套类型转换，业务代码通常只需 .content() / .entity()</text>
+</svg>

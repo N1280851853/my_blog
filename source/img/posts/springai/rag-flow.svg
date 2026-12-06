@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="arrO" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#475569"/>
+    </marker>
+    <marker id="arrAm" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#D97706"/>
+    </marker>
+  </defs>
+  <rect width="900" height="460" fill="#FFFFFF"/>
+  <text x="30" y="38" font-size="19" font-weight="bold" fill="#1F2937">QuestionAnswerAdvisor 工作流程（Naive RAG）</text>
+  <text x="30" y="60" font-size="12" fill="#64748B">提问 → 向量检索 → 上下文注入 → 模型生成：一个 Advisor 完成全部增强逻辑</text>
+
+  <!-- 用户 -->
+  <rect x="25" y="90" width="130" height="80" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="90" y="124" font-size="14" font-weight="bold" fill="#1F2937" text-anchor="middle">用户提问</text>
+  <text x="90" y="146" font-size="11" fill="#475569" text-anchor="middle">"报销流程是什么？"</text>
+
+  <line x1="155" y1="130" x2="196" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#arrO)"/>
+
+  <!-- Advisor 容器 -->
+  <rect x="200" y="80" width="440" height="250" rx="12" fill="#F0F9E8" stroke="#6DB33F" stroke-width="1.5"/>
+  <rect x="220" y="95" width="230" height="30" rx="6" fill="#6DB33F"/>
+  <text x="335" y="115" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">QuestionAnswerAdvisor</text>
+
+  <rect x="225" y="140" width="390" height="40" rx="6" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="243" y="165" font-size="13" fill="#1F2937">① EmbeddingModel 把用户问题转为查询向量</text>
+
+  <rect x="225" y="188" width="390" height="40" rx="6" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="243" y="213" font-size="13" fill="#1F2937">② VectorStore 相似度检索，取 Top-K 命中文档</text>
+
+  <rect x="225" y="236" width="390" height="40" rx="6" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="243" y="261" font-size="13" fill="#1F2937">③ 命中文档 + 问题 填入提示词模板（增强 Prompt）</text>
+
+  <rect x="225" y="284" width="390" height="40" rx="6" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="243" y="309" font-size="13" fill="#1F2937">④ 增强后的 Prompt 交给 ChatModel 生成答案</text>
+
+  <!-- 向量库（圆柱） -->
+  <path d="M60,316 v44 a75,13 0 0 0 150,0 v-44" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <ellipse cx="135" cy="316" rx="75" ry="13" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <text x="135" y="350" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle">VectorStore 向量库</text>
+  <line x1="135" y1="300" x2="300" y2="326" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrAm)"/>
+
+  <!-- ChatModel -->
+  <rect x="690" y="95" width="130" height="70" rx="16" fill="#1F2937"/>
+  <text x="755" y="126" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ChatModel</text>
+  <text x="755" y="146" font-size="11" fill="#CBD5E1" text-anchor="middle">LLM</text>
+  <line x1="640" y1="155" x2="686" y2="128" stroke="#475569" stroke-width="2" marker-end="url(#arrO)"/>
+
+  <!-- 答案 -->
+  <line x1="755" y1="165" x2="755" y2="236" stroke="#475569" stroke-width="2" marker-end="url(#arrO)"/>
+  <text x="765" y="205" font-size="12" fill="#475569">生成</text>
+  <rect x="675" y="240" width="160" height="80" rx="10" fill="#F0F9E8" stroke="#4A8A2A" stroke-width="1.5"/>
+  <text x="755" y="272" font-size="14" font-weight="bold" fill="#1F2937" text-anchor="middle">最终答案</text>
+  <text x="755" y="294" font-size="11" fill="#475569" text-anchor="middle">基于文档内容，可附来源</text>
+
+  <!-- 底部说明 -->
+  <rect x="200" y="392" width="640" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="520" y="419" font-size="13" fill="#334155" text-anchor="middle">业务代码视角：只多挂了一个 advisor，检索、模板拼装与上下文注入全部由框架完成</text>
+</svg>

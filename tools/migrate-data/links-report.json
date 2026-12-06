@@ -1,0 +1,254 @@
+{
+ "resolved": [
+  {
+   "file": "guide.md",
+   "target": "2025-07-08-手动实现RPC项目背景.md",
+   "raw": "./01/rpc/README",
+   "to": "/posts/9527173e.html",
+   "kind": "exact+suffix",
+   "resolvedRel": "01/rpc/README.md"
+  },
+  {
+   "file": "01/rpc/README.md",
+   "target": "2025-07-08-初识RPC框架.md",
+   "raw": "java/designmode/duty",
+   "to": "/posts/ab805bdd.html",
+   "kind": "exact+suffix",
+   "resolvedRel": "java/designmode/duty.md"
+  },
+  {
+   "file": "01/springMybatis/mybatis.md",
+   "target": "2025-07-08-SpringBoot整合MyBatis.md",
+   "raw": "01/springbootdatajdbc/datajdbc",
+   "to": "/posts/2543a353.html",
+   "kind": "exact+suffix",
+   "resolvedRel": "01/springbootdatajdbc/datajdbc.md"
+  },
+  {
+   "file": "01/springMybatis/mp.md",
+   "target": "2025-07-08-SpringBoot整合MyBatis-Plus.md",
+   "raw": "01/springbootdatajdbc/datajdbc",
+   "to": "/posts/2543a353.html",
+   "kind": "exact+suffix",
+   "resolvedRel": "01/springbootdatajdbc/datajdbc.md"
+  },
+  {
+   "file": "java/javaFundation/README.md",
+   "target": "2025-07-08-初识Java.md",
+   "raw": "java/javaFundation/neilian",
+   "to": "/posts/e0b10f9c.html",
+   "kind": "exact+suffix",
+   "resolvedRel": "java/javaFundation/neilian.md"
+  },
+  {
+   "file": "java/javaFundation/README.md",
+   "target": "2025-07-08-初识Java.md",
+   "raw": "java/javaFundation/sidaima",
+   "to": "/posts/867e770c.html",
+   "kind": "exact+suffix",
+   "resolvedRel": "java/javaFundation/sidaima.md"
+  },
+  {
+   "file": "java/javaFundation/README.md",
+   "target": "2025-07-08-初识Java.md",
+   "raw": "java/javaFundation/for",
+   "to": "/posts/59bb1d7f.html",
+   "kind": "exact+suffix",
+   "resolvedRel": "java/javaFundation/for.md"
+  },
+  {
+   "file": "java/javaFundation/README.md",
+   "target": "2025-07-08-初识Java.md",
+   "raw": "java/javaFundation/range",
+   "to": "/posts/2df0d330.html",
+   "kind": "exact+suffix",
+   "resolvedRel": "java/javaFundation/range.md"
+  },
+  {
+   "file": "java/javaFundation/README.md",
+   "target": "2025-07-08-初识Java.md",
+   "raw": "java/javaFundation/lock",
+   "to": "/posts/9a287086.html",
+   "kind": "exact+suffix",
+   "resolvedRel": "java/javaFundation/lock.md"
+  },
+  {
+   "file": "mianshi/场景题/App请求从北京到南京服务器经历了什么.md",
+   "target": "2026-11-17-App请求从北京到南京服务器经历了什么.md",
+   "raw": "手机的三种DNS缓存.md",
+   "to": "/posts/90e52fed.html",
+   "kind": "exact",
+   "resolvedRel": "mianshi/场景题/手机的三种DNS缓存.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第01章-初识Python与环境搭建.md",
+   "to": "/posts/cec52723.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第01章-初识Python与环境搭建.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第02章-变量与基本数据类型.md",
+   "to": "/posts/91eb27ef.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第02章-变量与基本数据类型.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第03章-运算符与表达式.md",
+   "to": "/posts/202d971a.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第03章-运算符与表达式.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第04章-控制流.md",
+   "to": "/posts/f5b3284f.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第04章-控制流.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第05章-核心数据结构.md",
+   "to": "/posts/37a18ce9.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第05章-核心数据结构.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第06章-函数.md",
+   "to": "/posts/ee867f48.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第06章-函数.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第07章-模块与包.md",
+   "to": "/posts/17647d1f.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第07章-模块与包.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第08章-面向对象编程.md",
+   "to": "/posts/bdba71c5.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第08章-面向对象编程.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第09章-异常处理.md",
+   "to": "/posts/36fa0670.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第09章-异常处理.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第10章-文件与IO.md",
+   "to": "/posts/207f51a.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第10章-文件与IO.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第11章-标准库概览.md",
+   "to": "/posts/1b263195.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第11章-标准库概览.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第12章-进阶特性.md",
+   "to": "/posts/fef5d06e.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第12章-进阶特性.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "第13章-Python3.14新特性专题.md",
+   "to": "/posts/992c3586.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/第13章-Python3.14新特性专题.md"
+  },
+  {
+   "file": "python/学习文档/GLM 5-3/README.md",
+   "target": "2026-08-18-Python3.14教程GLM版.md",
+   "raw": "附录A-常见错误速查与学习资源.md",
+   "to": "/posts/ae0b7bda.html",
+   "kind": "exact",
+   "resolvedRel": "python/学习文档/GLM 5-3/附录A-常见错误速查与学习资源.md"
+  },
+  {
+   "file": "RocketMQ/RocketMQ实战.md",
+   "target": "2026-06-21-RocketMQ实战.md",
+   "raw": "./mianshi/场景题/订单30分钟未支付自动释放.md",
+   "to": "/posts/b7e89924.html",
+   "kind": "exact",
+   "resolvedRel": "mianshi/场景题/订单30分钟未支付自动释放.md"
+  }
+ ],
+ "fuzzy": [
+  {
+   "file": "java/springboot/annotation/PostConstruct.md",
+   "target": "2025-10-26-PostConstruct注解.md",
+   "raw": "springboot/annotation/PreDestroy",
+   "to": "/posts/6c1e0b5e.html",
+   "kind": "fuzzy-basename",
+   "resolvedRel": "java/springboot/annotation/PreDestroy.md"
+  },
+  {
+   "file": "java/springboot/annotation/PreDestroy.md",
+   "target": "2025-10-26-PreDestroy注解.md",
+   "raw": "springboot/annotation/PostConstruct",
+   "to": "/posts/652197ce.html",
+   "kind": "fuzzy-basename",
+   "resolvedRel": "java/springboot/annotation/PostConstruct.md"
+  },
+  {
+   "file": "java/springboot/skill/DynamicDataBase.md",
+   "target": "2026-01-26-SpringBoot多数据源切换.md",
+   "raw": "springboot/annotation/Primary.md",
+   "to": "/posts/92b11e0.html",
+   "kind": "fuzzy-basename",
+   "resolvedRel": "java/springboot/annotation/Primary.md"
+  },
+  {
+   "file": "java/springboot/skill/DynamicDataBase.md",
+   "target": "2026-01-26-SpringBoot多数据源切换.md",
+   "raw": "springboot/annotation/Qualifier",
+   "to": "/posts/c5b6efd9.html",
+   "kind": "fuzzy-basename",
+   "resolvedRel": "java/springboot/annotation/Qualifier.md"
+  }
+ ],
+ "manual": [],
+ "unresolved": [
+  {
+   "file": "guide.md",
+   "target": "2025-07-08-手动实现RPC项目背景.md",
+   "line": 31,
+   "raw": "README"
+  }
+ ],
+ "alreadyManual": [
+  {
+   "file": "git/gitAdvanced.md",
+   "raw": "git/git.md",
+   "to": "/posts/9850e89e.html"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="arrW" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="920" height="400" fill="#FFFFFF"/>
+  <text x="30" y="38" font-size="19" font-weight="bold" fill="#1F2937">Token 化与上下文窗口</text>
+  <text x="30" y="60" font-size="12" fill="#64748B">模型以 Token 为单位处理文本；计费按 Token，窗口容量决定单次可处理的上限</text>
+
+  <!-- 原句 -->
+  <rect x="30" y="85" width="340" height="60" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="200" y="111" font-size="12.5" font-weight="bold" fill="#1F2937" text-anchor="middle">输入句子</text>
+  <text x="200" y="132" font-size="12" fill="#334155" text-anchor="middle">"Spring AI 让 Java 应用接入大模型"</text>
+
+  <line x1="372" y1="115" x2="436" y2="115" stroke="#475569" stroke-width="2" marker-end="url(#arrW)"/>
+  <text x="404" y="102" font-size="10.5" fill="#475569" text-anchor="middle">切分</text>
+
+  <!-- Token 盒 -->
+  <g font-size="11">
+    <rect x="440" y="88" width="62" height="30" rx="5" fill="#F0F9E8" stroke="#6DB33F"/>
+    <text x="471" y="108" fill="#1F2937" text-anchor="middle">Spring</text>
+    <rect x="506" y="88" width="46" height="30" rx="5" fill="#F0F9E8" stroke="#6DB33F"/>
+    <text x="529" y="108" fill="#1F2937" text-anchor="middle">AI</text>
+    <rect x="556" y="88" width="40" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="576" y="108" fill="#1F2937" text-anchor="middle">让</text>
+    <rect x="600" y="88" width="56" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="628" y="108" fill="#1F2937" text-anchor="middle">Java</text>
+    <rect x="660" y="88" width="56" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="688" y="108" fill="#1F2937" text-anchor="middle">应用</text>
+    <rect x="720" y="88" width="56" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="748" y="108" fill="#1F2937" text-anchor="middle">接入</text>
+    <rect x="780" y="88" width="46" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="803" y="108" fill="#1F2937" text-anchor="middle">大</text>
+    <rect x="830" y="88" width="56" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="858" y="108" fill="#1F2937" text-anchor="middle">模型</text>
+  </g>
+  <text x="440" y="140" font-size="10.5" fill="#64748B">≈ 8 个 Token：英文常整词成 Token，中文常 1-2 字一个 Token</text>
+
+  <!-- 模型 -->
+  <line x1="470" y1="150" x2="470" y2="178" stroke="#475569" stroke-width="2" marker-end="url(#arrW)"/>
+  <rect x="390" y="182" width="160" height="44" rx="12" fill="#1F2937"/>
+  <text x="470" y="209" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">模型（按 Token 处理）</text>
+
+  <!-- 上下文窗口 -->
+  <text x="30" y="262" font-size="13.5" font-weight="bold" fill="#1F2937">上下文窗口（Context Window）= 单次请求能容纳的全部 Token</text>
+
+  <!-- 窗口条 -->
+  <rect x="30" y="280" width="860" height="36" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <rect x="32" y="282" width="260" height="32" rx="6" fill="#6DB33F"/>
+  <text x="162" y="303" font-size="11.5" fill="#FFFFFF" text-anchor="middle">系统提示 + 历史消息 + 检索上下文</text>
+  <rect x="294" y="282" width="150" height="32" rx="0" fill="#2563EB"/>
+  <text x="369" y="303" font-size="11.5" fill="#FFFFFF" text-anchor="middle">本次用户输入</text>
+  <rect x="446" y="282" width="120" height="32" fill="#D97706"/>
+  <text x="506" y="303" font-size="11.5" fill="#FFFFFF" text-anchor="middle">预留输出</text>
+  <text x="890" y="303" font-size="11" fill="#64748B" text-anchor="end">超出窗口上限的部分不会被处理</text>
+
+  <!-- 档位 -->
+  <g font-size="10.5" fill="#475569">
+    <line x1="620" y1="316" x2="620" y2="332" stroke="#94A3B8" stroke-width="1"/>
+    <text x="620" y="348" text-anchor="middle">4K</text>
+    <line x1="690" y1="316" x2="690" y2="332" stroke="#94A3B8" stroke-width="1"/>
+    <text x="690" y="348" text-anchor="middle">8K-32K</text>
+    <line x1="760" y1="316" x2="760" y2="332" stroke="#94A3B8" stroke-width="1"/>
+    <text x="760" y="348" text-anchor="middle">100K-200K</text>
+    <line x1="840" y1="316" x2="840" y2="332" stroke="#94A3B8" stroke-width="1"/>
+    <text x="840" y="348" text-anchor="middle">1M+</text>
+  </g>
+  <text x="30" y="348" font-size="10.5" fill="#475569">窗口档位随模型而定：</text>
+
+  <rect x="30" y="360" width="860" height="30" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="460" y="380" font-size="12" fill="#334155" text-anchor="middle">工程含义：Token = 计费单位 + 窗口约束 → 大文档必须分块（第 15 章 TextSplitter）+ 记忆窗口裁剪（第 10 章）</text>
+</svg>

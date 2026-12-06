@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="arrF" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="940" height="520" fill="#FFFFFF"/>
+  <text x="30" y="38" font-size="19" font-weight="bold" fill="#1F2937">综合实战整体架构：离线导入 + 在线对话双链路</text>
+  <text x="30" y="60" font-size="12" fill="#64748B">第 19 章示例把 ETL、Memory、RAG、Tool、结构化输出串成完整应用</text>
+
+  <!-- 离线链路 -->
+  <rect x="30" y="80" width="880" height="110" rx="10" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="45" y="92" width="200" height="26" rx="6" fill="#D97706"/>
+  <text x="145" y="110" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">离线导入链路（启动/定时）</text>
+
+  <rect x="45" y="128" width="110" height="48" rx="8" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="100" y="148" font-size="11.5" font-weight="bold" fill="#1F2937" text-anchor="middle">PDF 手册</text>
+  <text x="100" y="166" font-size="10" fill="#475569" text-anchor="middle">Resource 加载</text>
+
+  <line x1="157" y1="152" x2="191" y2="152" stroke="#475569" stroke-width="2" marker-end="url(#arrF)"/>
+
+  <rect x="195" y="128" width="185" height="48" rx="8" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="287" y="148" font-size="11.5" font-weight="bold" fill="#1F2937" text-anchor="middle">PagePdfDocumentReader</text>
+  <text x="287" y="166" font-size="10" fill="#475569" text-anchor="middle">按页 → List&lt;Document&gt;</text>
+
+  <line x1="382" y1="152" x2="416" y2="152" stroke="#475569" stroke-width="2" marker-end="url(#arrF)"/>
+
+  <rect x="420" y="128" width="165" height="48" rx="8" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="502" y="148" font-size="11.5" font-weight="bold" fill="#1F2937" text-anchor="middle">TokenTextSplitter</text>
+  <text x="502" y="166" font-size="10" fill="#475569" text-anchor="middle">token 数分块</text>
+
+  <line x1="587" y1="152" x2="621" y2="152" stroke="#475569" stroke-width="2" marker-end="url(#arrF)"/>
+
+  <rect x="625" y="128" width="150" height="48" rx="8" fill="#FFFFFF" stroke="#FCD34D"/>
+  <text x="700" y="148" font-size="11.5" font-weight="bold" fill="#1F2937" text-anchor="middle">VectorStore.add</text>
+  <text x="700" y="166" font-size="10" fill="#475569" text-anchor="middle">写入 + 自动向量化</text>
+
+  <line x1="777" y1="152" x2="811" y2="152" stroke="#475569" stroke-width="2" marker-end="url(#arrF)"/>
+
+  <!-- 向量库（贯穿两链路） -->
+  <rect x="815" y="118" width="80" height="62" rx="12" fill="#D97706"/>
+  <text x="855" y="146" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">向量库</text>
+  <text x="855" y="163" font-size="9.5" fill="#FFEDD5" text-anchor="middle">PGVector 等</text>
+
+  <!-- 在线链路 -->
+  <rect x="30" y="215" width="880" height="200" rx="10" fill="#F0F9E8" stroke="#6DB33F" stroke-width="1.5"/>
+  <rect x="45" y="227" width="200" height="26" rx="6" fill="#6DB33F"/>
+  <text x="145" y="245" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">在线对话链路（每次请求）</text>
+
+  <rect x="45" y="265" width="110" height="56" rx="8" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="100" y="287" font-size="11.5" font-weight="bold" fill="#1F2937" text-anchor="middle">用户</text>
+  <text x="100" y="305" font-size="10" fill="#475569" text-anchor="middle">提问 / 会话 ID</text>
+
+  <line x1="157" y1="293" x2="191" y2="293" stroke="#475569" stroke-width="2" marker-end="url(#arrF)"/>
+
+  <rect x="195" y="265" width="130" height="56" rx="8" fill="#FFFFFF" stroke="#9CCC65"/>
+  <text x="260" y="287" font-size="11.5" font-weight="bold" fill="#1F2937" text-anchor="middle">ChatController</text>
+  <text x="260" y="305" font-size="10" fill="#475569" text-anchor="middle">/chat 与 /chat/stream</text>
+
+  <line x1="327" y1="293" x2="361" y2="293" stroke="#475569" stroke-width="2" marker-end="url(#arrF)"/>
+
+  <rect x="365" y="265" width="120" height="56" rx="8" fill="#1F2937"/>
+  <text x="425" y="287" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ChatClient</text>
+  <text x="425" y="305" font-size="10" fill="#CBD5E1" text-anchor="middle">ChatService 持有</text>
+
+  <line x1="487" y1="293" x2="521" y2="293" stroke="#475569" stroke-width="2" marker-end="url(#arrF)"/>
+
+  <!-- Advisor 栈 -->
+  <rect x="525" y="240" width="240" height="130" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="645" y="262" font-size="11.5" font-weight="bold" fill="#1F2937" text-anchor="middle">Advisor 栈（order 从小到大）</text>
+  <rect x="540" y="272" width="210" height="28" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="645" y="291" font-size="10.8" fill="#1F2937" text-anchor="middle">MessageChatMemoryAdvisor（记忆）</text>
+  <rect x="540" y="304" width="210" height="28" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="645" y="323" font-size="10.8" fill="#1F2937" text-anchor="middle">QuestionAnswerAdvisor（RAG）</text>
+  <rect x="540" y="336" width="210" height="28" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-dasharray="4 3"/>
+  <text x="645" y="355" font-size="10.8" fill="#1F2937" text-anchor="middle">ToolCallingAdvisor（自动注册）</text>
+
+  <line x1="767" y1="305" x2="801" y2="305" stroke="#475569" stroke-width="2" marker-end="url(#arrF)"/>
+  <rect x="805" y="275" width="90" height="60" rx="12" fill="#1F2937"/>
+  <text x="850" y="302" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">LLM</text>
+  <text x="850" y="320" font-size="9.5" fill="#CBD5E1" text-anchor="middle">OpenAI 等</text>
+
+  <!-- 支撑组件 -->
+  <rect x="195" y="340" width="290" height="60" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="340" y="363" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">MessageWindowChatMemory + Repository</text>
+  <text x="340" y="382" font-size="10.5" fill="#9F1239" text-anchor="middle">按 CONVERSATION_ID 记忆多轮历史（默认内存）</text>
+  <line x1="425" y1="323" x2="425" y2="338" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrF)"/>
+
+  <rect x="195" y="415" width="290" height="56" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="340" y="437" font-size="11" font-weight="bold" fill="#1E40AF" text-anchor="middle">DateTimeTools（@Tool 方法）</text>
+  <text x="340" y="455" font-size="10.5" fill="#1E3A8A" text-anchor="middle">回答"今天/现在"类问题，可触发多轮 tool call</text>
+  <line x1="645" y1="370" x2="520" y2="420" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrF)"/>
+  <line x1="855" y1="182" x2="855" y2="273" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrF)"/>
+
+  <rect x="525" y="415" width="370" height="56" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="710" y="437" font-size="11" font-weight="bold" fill="#5B21B6" text-anchor="middle">summarize()：.entity(SessionSummary.class)</text>
+  <text x="710" y="455" font-size="10.5" fill="#6D28D9" text-anchor="middle">会话结束输出结构化摘要（topic / intents / sentiment）</text>
+  <line x1="710" y1="413" x2="710" y2="400" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrF)"/>
+
+  <text x="470" y="502" font-size="12.5" fill="#334155" text-anchor="middle">两条链路共享向量库：离线负责"装知识"，在线负责"用知识"；观测（第 17 章）默认覆盖全部环节</text>
+</svg>

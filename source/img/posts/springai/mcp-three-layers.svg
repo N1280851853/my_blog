@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="arrM" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#D97706"/>
+    </marker>
+  </defs>
+  <rect width="900" height="430" fill="#FFFFFF"/>
+  <text x="30" y="38" font-size="19" font-weight="bold" fill="#1F2937">MCP Java SDK 三层架构</text>
+  <text x="30" y="60" font-size="12" fill="#64748B">顶层 API / 中层会话 / 底层传输，两侧通过 JSON-RPC 2.0 消息互通</text>
+
+  <!-- 左：MCP Host / Client -->
+  <rect x="30" y="85" width="350" height="280" rx="12" fill="#F0F9E8" stroke="#6DB33F" stroke-width="1.5"/>
+  <text x="205" y="112" font-size="14" font-weight="bold" fill="#1F2937" text-anchor="middle">你的 Spring 应用（MCP Host）</text>
+
+  <rect x="50" y="125" width="310" height="55" rx="8" fill="#FFFFFF" stroke="#6DB33F"/>
+  <text x="205" y="149" font-size="13.5" font-weight="bold" fill="#1F2937" text-anchor="middle">McpClient（顶层）</text>
+  <text x="205" y="169" font-size="11" fill="#475569" text-anchor="middle">工具发现与调用 / 资源读取 / Prompt 交互</text>
+
+  <rect x="50" y="190" width="310" height="55" rx="8" fill="#FFFFFF" stroke="#6DB33F"/>
+  <text x="205" y="214" font-size="13.5" font-weight="bold" fill="#1F2937" text-anchor="middle">McpClientSession（中层）</text>
+  <text x="205" y="234" font-size="11" fill="#475569" text-anchor="middle">会话生命周期 / 能力协商 / 状态管理</text>
+
+  <rect x="50" y="255" width="310" height="55" rx="8" fill="#FFF7ED" stroke="#D97706" stroke-width="2"/>
+  <text x="205" y="279" font-size="13.5" font-weight="bold" fill="#92400E" text-anchor="middle">McpTransport（底层）</text>
+  <text x="205" y="299" font-size="11" fill="#92400E" text-anchor="middle">STDIO / Streamable-HTTP / SSE</text>
+
+  <!-- 右：MCP Server -->
+  <rect x="520" y="85" width="350" height="280" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="695" y="112" font-size="14" font-weight="bold" fill="#1F2937" text-anchor="middle">MCP Server（本机进程或远程服务）</text>
+
+  <rect x="540" y="125" width="310" height="55" rx="8" fill="#FFFFFF" stroke="#2563EB"/>
+  <text x="695" y="149" font-size="13.5" font-weight="bold" fill="#1F2937" text-anchor="middle">McpServer（顶层）</text>
+  <text x="695" y="169" font-size="11" fill="#475569" text-anchor="middle">@Tool 工具 / 资源 URI / Prompt 模板暴露</text>
+
+  <rect x="540" y="190" width="310" height="55" rx="8" fill="#FFFFFF" stroke="#2563EB"/>
+  <text x="695" y="214" font-size="13.5" font-weight="bold" fill="#1F2937" text-anchor="middle">McpServerSession（中层）</text>
+  <text x="695" y="234" font-size="11" fill="#475569" text-anchor="middle">并发连接管理 / 会话状态</text>
+
+  <rect x="540" y="255" width="310" height="55" rx="8" fill="#FFF7ED" stroke="#D97706" stroke-width="2"/>
+  <text x="695" y="279" font-size="13.5" font-weight="bold" fill="#92400E" text-anchor="middle">McpTransport（底层）</text>
+  <text x="695" y="299" font-size="11" fill="#92400E" text-anchor="middle">对应传输实现，与对端互通</text>
+
+  <!-- 中间 JSON-RPC 双向箭头 -->
+  <text x="450" y="262" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle">JSON-RPC 2.0</text>
+  <line x1="362" y1="275" x2="538" y2="275" stroke="#D97706" stroke-width="2" marker-end="url(#arrM)"/>
+  <line x1="538" y1="292" x2="362" y2="292" stroke="#D97706" stroke-width="2" marker-end="url(#arrM)"/>
+  <text x="450" y="316" font-size="11" fill="#92400E" text-anchor="middle">tools/call · resources/read · prompts/get</text>
+
+  <!-- 底部说明 -->
+  <rect x="30" y="383" width="840" height="38" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="450" y="407" font-size="13" fill="#334155" text-anchor="middle">应用代码只面向顶层 McpClient / McpServer 编程；会话与传输细节由 SDK 与 Starter 自动处理</text>
+</svg>

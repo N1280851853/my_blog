@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="arrR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="920" height="380" fill="#FFFFFF"/>
+  <text x="30" y="38" font-size="19" font-weight="bold" fill="#1F2937">四种消息角色：一次完整对话的消息流</text>
+  <text x="30" y="60" font-size="12" fill="#64748B">MessageType 枚举定义 system / user / assistant / tool；整段消息列表即 Prompt 的主体</text>
+
+  <!-- 时间轴 -->
+  <line x1="60" y1="95" x2="860" y2="95" stroke="#CBD5E1" stroke-width="2" marker-end="url(#arrR)"/>
+  <text x="860" y="85" font-size="11" fill="#64748B" text-anchor="end">对话推进方向</text>
+
+  <!-- system -->
+  <rect x="60" y="115" width="185" height="130" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <rect x="75" y="128" width="120" height="26" rx="6" fill="#475569"/>
+  <text x="135" y="146" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">SYSTEM</text>
+  <text x="75" y="176" font-size="11.5" fill="#1F2937">"你是公司知识库助手，</text>
+  <text x="75" y="194" font-size="11.5" fill="#1F2937">回答不超过 100 字"</text>
+  <text x="75" y="222" font-size="11" fill="#475569">设定行为、风格与上下文</text>
+  <text x="75" y="238" font-size="11" fill="#475569">通常每次会话一条</text>
+
+  <!-- user -->
+  <rect x="272" y="115" width="185" height="130" rx="10" fill="#F0F9E8" stroke="#6DB33F" stroke-width="1.5"/>
+  <rect x="287" y="128" width="110" height="26" rx="6" fill="#6DB33F"/>
+  <text x="342" y="146" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">USER</text>
+  <text x="287" y="176" font-size="11.5" fill="#1F2937">"报销流程是什么？"</text>
+  <text x="287" y="222" font-size="11" fill="#475569">用户输入 / 请求</text>
+  <text x="287" y="238" font-size="11" fill="#475569">可携带多模态 Media</text>
+
+  <!-- assistant (tool call) -->
+  <rect x="484" y="115" width="185" height="130" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="499" y="128" width="130" height="26" rx="6" fill="#2563EB"/>
+  <text x="564" y="146" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ASSISTANT</text>
+  <text x="499" y="176" font-size="11.5" fill="#1F2937">"我需要查一下制度…"</text>
+  <text x="499" y="194" font-size="11.5" fill="#1F2937">+ tool call 请求</text>
+  <text x="499" y="222" font-size="11" fill="#475569">模型回复；也可内含</text>
+  <text x="499" y="238" font-size="11" fill="#475569">工具调用请求</text>
+
+  <!-- tool -->
+  <rect x="610" y="270" width="185" height="90" rx="10" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="625" y="282" width="90" height="26" rx="6" fill="#D97706"/>
+  <text x="670" y="300" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">TOOL</text>
+  <text x="625" y="328" font-size="11.5" fill="#1F2937">工具执行结果回传：</text>
+  <text x="625" y="346" font-size="11.5" fill="#1F2937">"{\"step\":1,\"limit\":5000}"</text>
+  <line x1="576" y1="247" x2="640" y2="266" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrR)"/>
+
+  <!-- assistant final -->
+  <rect x="696" y="115" width="185" height="130" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="711" y="128" width="130" height="26" rx="6" fill="#2563EB"/>
+  <text x="776" y="146" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ASSISTANT</text>
+  <text x="711" y="176" font-size="11.5" fill="#1F2937">"报销分三步：…"</text>
+  <text x="711" y="222" font-size="11" fill="#475569">综合工具结果后的</text>
+  <text x="711" y="238" font-size="11" fill="#475569">最终回答</text>
+  <line x1="797" y1="268" x2="790" y2="249" stroke="#2563EB" stroke-width="2" marker-end="url(#arrR)"/>
+
+  <!-- 连接箭头 -->
+  <line x1="247" y1="180" x2="268" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#arrR)"/>
+  <line x1="459" y1="180" x2="480" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#arrR)"/>
+  <line x1="671" y1="180" x2="692" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#arrR)"/>
+
+  <rect x="30" y="270" width="540" height="90" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="300" y="302" font-size="12.5" fill="#334155" text-anchor="middle">多轮对话 = 把历史消息（user/assistant/tool）原样放进下一次 Prompt 的消息列表</text>
+  <text x="300" y="326" font-size="12.5" fill="#334155" text-anchor="middle">Spring AI 中这件"搬运历史"的活由 MessageChatMemoryAdvisor 自动完成（第 10 章）</text>
+  <text x="300" y="348" font-size="12" fill="#64748B" text-anchor="middle">对应类型：SystemMessage / UserMessage / AssistantMessage / ToolResponseMessage</text>
+</svg>
