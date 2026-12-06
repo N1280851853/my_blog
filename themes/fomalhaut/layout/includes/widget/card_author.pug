@@ -3,7 +3,7 @@ if theme.aside.card_author.enable
     .author_top.is-center
       div.card-info-avatar
         .avatar-img
-          img(src=url_for(theme.avatar.img) onerror=`this.onerror=null;this.src='` + url_for(theme.error_img.flink) + `'` alt="avatar")
+          img(src=url_for(theme.avatar.img) onerror=`this.onerror=null;this.src='` + url_for(theme.error_img.avatar) + `'` alt="avatar")
         div.author-status-box
           div.author-status
             g-emoji.g-emoji(alias="focus_arrow" fallback-src="https://cdnjson.com/images/2023/03/30/Focus.jpg") 🎯

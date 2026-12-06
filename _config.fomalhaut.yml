@@ -6,6 +6,7 @@ menu:
   首页: / || icon-home || faa-tada
   文章 || icon--article || faa-tada || hide:
     归档: /archives/ || icon-guidang1 || faa-tada
+    分类: /categories/ || icon-fenlei || faa-tada
     文章统计: /tags/ || icon-shujutongji1 || faa-tada
     随便逛逛: javascript:randomPost(); || icon-zuji1 || faa-tada
   八宝箱 || icon-xiangzi || faa-tada || hide:
@@ -945,7 +946,7 @@ aside:
   display:
     archive: false # 归档页不显示右侧边栏
     tag: true
-    category: true
+    category: false # 【2026-12-06 改】分类页改为左侧目录双栏（同归档页隐藏右侧边栏，给目录+卡片腾宽度）
   card_author:
     enable: true
     description:
@@ -960,7 +961,7 @@ aside:
       <div class="anno2">
         <div class="a-sect">
           <div class="a-row a-flat"><span class="a-lb">关于这个模板</span></div>
-          <p style="margin:.4em 0 0">这是一个演示站点：把 <code>_config.yml</code> 与 <code>_config.fomalhaut.yml</code> 里的站点名、域名、头像、友链换成你自己的，再写几篇文章，就能搭起自己的小站。</p>
+          <p style="margin:.4em 0 0">这是一个演示站点：把 <code>_config.yml</code> 与 <code>_config.fomalhaut.yml</code> 里的站点名、域名、头像换成你自己的，再写几篇文章，就能搭起自己的小站。</p>
         </div>
         <div class="a-sect">
           <div class="a-row a-flat"><span class="a-lb">常用入口</span></div>
@@ -998,11 +999,7 @@ aside:
     sort_order: # Don't modify the setting unless you know how it works
   card_weibo:
     enable: false
-  card_friend_link: #友链通讯录
-    # 2026-10-01 用户要求去掉；改这里要重启 hexo server 才生效，
-    # 立即隐藏由 source/css/aside-calendar.css 末尾的规则兜底
-    enable: false
-    sort_order: # Don't modify the setting unless you know
+  # 【2026-12-06 删】card_friend_link 友链通讯录卡配置随友链功能下线移除
 
 # busuanzi count for PV / UV in site
 # 訪問人數
@@ -1216,7 +1213,7 @@ inject:
     # 上面那些空的 <style id="themeColor"></style> / #rightSide / #transPercent / #bgFilterParam
     # / #defineBg / #menu_shadow / #nav-display / #aside-show / #aside-pos 是"运行时空槽"：
     # 由右下角美化面板的 JS 在运行时往里写 CSS，不能删、不能挪位置。
-    - <link rel="stylesheet" href="/css/site-inject.css?v=20261205-nosocial1">
+    - <link rel="stylesheet" href="/css/site-inject.css?v=20261206-noflink">
     # 导航磨砂底色与工具区间距（独立覆盖；保留主题导航显示/折叠逻辑）
     - <link rel="stylesheet" href="/css/navigation.css?v=20261011-nav3">
     # ── 手机端抽屉菜单改版（站点独立样式，不改主题源码）────────────────────────
@@ -1316,6 +1313,22 @@ inject:
     # （配置备份 bak/20261012-archive-cards/before/_config.fomalhaut.yml）。
     - <link rel="stylesheet" href="/css/archive-page.css?v=20261018-scrollfix">
     - <script defer src="/js/inject/archive-page.js?v=20261018-scrollfix"></script>
+    # ── 分类页左侧目录改版（站点独立样式 + 脚本 + 构建期脚本，不改主题源码）──────────────
+    # 目标页 = /categories/（分类总览）与 /categories/xxx/（分类文章页，含分页）。
+    # 改版前 /categories/ 只是 redirect 到 /tags/ 词云，分类没有层级结构；改版后：
+    #   左栏 sticky 目录列出全部一级分类（篇数徽标，当前分类高亮，子分类缩进预留），
+    #   点击跳到该分类下全部文章；总览页右栏另有每分类一张预览卡片（最新 3 篇）。
+    # scripts/category-nav.js 构建期注入：总览页直出双栏 HTML；分类页往 <div id="category">
+    #   里插 id="cat-nav-data" 的 JSON（左栏 HTML，当前分类已高亮），放正文而不是 head
+    #   是为了随主题 pjax 换页到达（同 archive-index.js 的坑）。
+    # source/js/inject/category-nav.js 负责把 #category 包进 .cat-layout 双栏栅格，
+    #   不改 #category 内部结构，归档卡片改版（archive-page.js）照常在里面跑。
+    # source/css/category-nav.css 负责外观：配色全部由 --theme-color / --font-color /
+    #   --card-bg 派生，深浅两模式适配；≤900px 目录折成横向分类胶囊。
+    # 改 css/js 记得把下面两个 ?v= 一起提版本。回滚：删掉下面两行 + 把
+    # source/categories/index.md 改回 type: redirect 即可（分类页左栏自动消失）。
+    - <link rel="stylesheet" href="/css/category-nav.css?v=20261206b">
+    - <script defer src="/js/inject/category-nav.js?v=20261206a"></script>
 
   bottom:
     - <script defer charset="UTF-8" id="LA_COLLECT" src="https://sdk.51.la/js-sdk-pro.min.js"></script> # 51la统计（+defer 解除阻塞）
@@ -1366,7 +1379,6 @@ inject:
     - <script defer src="/js/inject/search-lazy.js?v=20261011b"></script> # Algolia 搜索按需加载：空闲预取 + 点开才执行（省 88KB 压缩流量 / 277KB 解析，见 source/js/inject/search-lazy.js）
     - <script src="/js/inject/scroll-gap-fix.js?v=20261011"></script> # 锚点跳转补偿：常驻顶栏留 70px
     - <script src="/js/inject/webinfo-card.js"></script> # 小站资讯卡：KPI 数字滚动 + 运行天数
-    - <script src="/js/inject/ft-ad-extra.js"></script> # 页脚友链补一个「广告位招租」
     - <script src="/js/inject/pc-local-link.js"></script> # 版权卡「文章链接」显示当前域名
     - <script defer src="/js/inject/about-route-probe.js?v=20261006"></script> # 关于页线路卡「实时延迟」徽标（.ab2 作用域）
 
@@ -1478,13 +1490,7 @@ wowjs:
     #   delay: 200ms
     #   offset: 30
     #   iteration: 1
-    # 友链卡片
-    # - class: flink-list-card
-    #   style: animate__flipInY
-    #   duration: 3s
-    # - class: flink-list-card
-    #   style: animate__animated
-    #   duration: 3s
+    # 【2026-12-06 删】原友链卡片 flink-list-card 动画示例随友链功能下线移除
     # - class: article-sort-item
     #   style: animate__slideInRight
     #   duration: 1.5s
@@ -1520,12 +1526,11 @@ envelope_comment:
     title: 留言板
     comments: true
 
-# 友链样式，butterfly为默认样式，volantis为站点卡片样式.flexcard为弹性卡片样式
-flink_style: volantis # butterfly | volantis | flexcard
+# 【2026-12-06 删】flink_style 友链页样式配置随友链功能下线移除
 
 # Replace Broken Images (替換無法顯示的圖片)
 error_img:
-  flink: /img/friend_404.gif
+  avatar: /img/avatar_404.gif # 原 flink 兜底图，友链下线后改名仅供头像兜底
   post_page: /img/404.jpg
 
 # 标签外挂

@@ -1,0 +1,357 @@
+/*!
+ * category-nav.css —— 分类页「左侧一级目录」改版（站点独立样式，不改主题源码）
+ * ---------------------------------------------------------------------------
+ * 作用页：/categories/（分类总览页，构建期直出双栏）与 /categories/xxx/（分类文章页，
+ *          由 source/js/inject/category-nav.js 把 #category 包进 .cat-layout 双栏栅格）。
+ * 负责：外观 + 双栏布局。左栏 .cat-nav  sticky 吸顶目录（所有一级分类 + 篇数，
+ *       当前分类高亮）；右栏是原有文章卡片（分类页）或分类总览卡片（总览页）。
+ *
+ * 配色：全部由 --theme-color / --font-color / --card-bg 派生（color-mix），
+ *       深浅两模式自动适配，不写死颜色。
+ * 守卫：.cat-layout / .cat-nav / .cat-hub-* 都是本改版新增的类，只出现在注入成功的
+ *       页面上；JS 没跑 / 数据岛缺失时分类页原样，不受本文件影响。
+ * 移动端（≤900px）：双栏折成单栏，目录变成横向换行的分类胶囊，放在文章列表上方。
+ *
+ * 卸载：删掉 _config.fomalhaut.yml inject.head 里的引入行即可，无其它依赖。
+ * 仓库路径：source/css/category-nav.css
+ */
+
+.cat-layout {
+  --cat-nav-w: 200px;
+  --cat-line: color-mix(in srgb, var(--font-color) 13%, transparent);
+  --cat-line-strong: color-mix(in srgb, var(--font-color) 22%, transparent);
+  --cat-soft: color-mix(in srgb, var(--font-color) 6%, transparent);
+  --cat-dim: color-mix(in srgb, var(--font-color) 58%, transparent);
+  --cat-accent: var(--theme-color, #39c5bb);
+  --cat-nav-h: 44px; /* JS 按顶栏实际 fixed 高度实时覆写 */
+
+  display: grid;
+  grid-template-columns: var(--cat-nav-w) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+/* ============================== 左栏目录 ============================== */
+
+.cat-nav {
+  position: sticky;
+  top: calc(var(--cat-nav-h) + 18px);
+  max-height: calc(100vh - var(--cat-nav-h) - 40px);
+  overflow-y: auto;
+  padding: 14px 10px;
+  border: 1px solid var(--cat-line);
+  border-radius: 12px;
+  background: var(--cat-soft);
+  scrollbar-width: thin;
+}
+
+.cat-nav-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 10px;
+  font-size: 0.82em;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: var(--cat-dim);
+}
+
+.cat-nav-head svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: var(--cat-accent);
+}
+
+.cat-nav-list,
+.cat-nav-child {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cat-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--font-color);
+  text-decoration: none;
+  transition: color 0.2s, background 0.2s;
+}
+
+.cat-nav-link:hover {
+  color: var(--cat-accent);
+  background: color-mix(in srgb, var(--theme-color) 10%, transparent);
+  text-decoration: none;
+}
+
+.cat-nav-link:focus-visible {
+  outline: 2px solid var(--cat-accent);
+  outline-offset: 2px;
+}
+
+.cat-nav-link.is-active {
+  color: var(--cat-accent);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--theme-color) 16%, transparent);
+}
+
+/* 总览页左栏在 #article-container 里，主题 #article-container a 的链接色（紫）
+   优先级高于 .cat-nav-link，用 id 级选择器压回来，与分类页左栏同色 */
+#article-container .cat-nav-link {
+  color: var(--font-color);
+}
+
+#article-container .cat-nav-link:hover {
+  color: var(--cat-accent);
+  text-decoration: none;
+}
+
+#article-container .cat-nav-link.is-active {
+  color: var(--cat-accent);
+}
+
+/* 主题还给 #article-container 里的 ul/li 加了文章列表样式（缩进 / 外边距 /
+   circle 圆点），总览页左栏同样用 id 级选择器逐条重置，与分类页左栏一致 */
+#article-container .cat-nav-list,
+#article-container .cat-nav-child {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#article-container .cat-nav-list > li,
+#article-container .cat-nav-child > li {
+  margin: 0;
+  list-style: none;
+}
+
+#article-container .cat-nav-child {
+  margin: 2px 0 4px 16px;
+  padding-left: 10px;
+}
+
+.cat-nav-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cat-nav-count {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border: 1px solid var(--cat-line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cat-dim);
+  background: color-mix(in srgb, var(--card-bg, #fff) 55%, transparent);
+}
+
+.cat-nav-link.is-active .cat-nav-count {
+  color: var(--cat-accent);
+  border-color: color-mix(in srgb, var(--theme-color) 35%, transparent);
+}
+
+/* 子分类（当前全站都是一级，结构预留）：缩进 + 左侧细线，层级一眼可见 */
+.cat-nav-child {
+  margin: 2px 0 4px 16px;
+  padding-left: 10px;
+  border-left: 1px solid var(--cat-line-strong);
+}
+
+.cat-nav-child .cat-nav-link {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+/* ============================== 总览页右栏 ============================== */
+
+.cat-hub-main {
+  min-width: 0;
+}
+
+.cat-hub-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.cat-hub-title {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: var(--font-color);
+}
+
+.cat-hub-sum {
+  font-size: 0.8em;
+  letter-spacing: 0.3px;
+  color: var(--cat-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+/* 整卡可点 → 该分类下全部文章。卡片里只有 span/time，无嵌套链接 */
+#article-container .cat-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--cat-line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--font-color) 3%, transparent);
+  color: var(--font-color);
+  text-decoration: none;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+#article-container .cat-hub-card:hover {
+  border-color: color-mix(in srgb, var(--theme-color) 45%, transparent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--theme-color) 18%, transparent);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.cat-hub-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cat-hub-card-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+.cat-hub-card-count {
+  flex: 0 0 auto;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cat-accent);
+  background: color-mix(in srgb, var(--theme-color) 14%, transparent);
+}
+
+.cat-hub-card-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cat-hub-card-post {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.85em;
+}
+
+.cat-hub-card-post-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--font-color);
+}
+
+.cat-hub-card-post time {
+  flex: 0 0 auto;
+  font-size: 0.82em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cat-dim);
+}
+
+.cat-hub-card-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  font-size: 0.8em;
+  color: var(--cat-accent);
+}
+
+.cat-hub-card-more svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ============================== 移动端 ============================== */
+
+@media (max-width: 900px) {
+  .cat-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* 目录折成横向换行胶囊，放在文章列表上方；不再吸顶 */
+  .cat-nav {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 10px;
+  }
+
+  .cat-nav-head {
+    padding: 0 4px 8px;
+  }
+
+  .cat-nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cat-nav-link {
+    padding: 6px 12px;
+    border: 1px solid var(--cat-line);
+    border-radius: 999px;
+    font-size: 13px;
+    background: color-mix(in srgb, var(--card-bg, #fff) 55%, transparent);
+  }
+
+  .cat-nav-link.is-active {
+    border-color: color-mix(in srgb, var(--theme-color) 40%, transparent);
+  }
+
+  .cat-nav-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  /* 移动端重置也要 id 级，否则压不过上面的 #article-container 重置块 */
+  #article-container .cat-nav-child {
+    margin: 8px 0 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .cat-hub-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

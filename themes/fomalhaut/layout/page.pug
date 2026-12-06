@@ -8,8 +8,7 @@ block content
     case page.type
       when 'tags'
         include includes/page/tags.pug
-      when 'link'
-        include includes/page/flink.pug
+      //- 【2026-12-06 删】when 'link' 分支随友链功能下线移除
       when 'categories'
         include includes/page/categories.pug
       when 'echarts'

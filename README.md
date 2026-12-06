@@ -69,6 +69,14 @@
 
 - 新增 `daynight-boot.test.cjs`：`node:test` + `vm` 钉住「现在」，覆盖站点旋钮（`enabled` / `latLng` / `themeKey` 与运行期 `setConfig`）、手动选择优先与过期清理、以及「8 小时自动切换」是否听总开关。
 
+**友链功能全站下线（2026-12-06）**
+
+- 页脚删掉硬编码的「推荐友链⌛」头像格 `.ft-item-2`，连同 `custom.css` 里 `.ft-img-group` / `.img-group-item` 系列样式；删 `source/js/inject/ft-ad-extra.js`（补「广告位招租」）与 inject 引用；
+- 友链页与侧栏卡下线：`page/flink.pug` 与三个 `flink_style` 模板、`page.pug` 的 `when 'link'` 分支、`widget/card_friend_link.pug` 与其 include、`aside.card_friend_link` 配置、`zh-CN.yml` 词条、`aside-calendar.css` 兜底隐藏规则；
+- 删 `{% flink %}` 外挂标签（`scripts/tag/flink.js`）、`flink.styl` / `card_friend_link.styl` 与 `flink_style` 配置；清掉 `source/social/link`、`source/social/fcircle` 空目录；
+- `error_img.flink` 兜底图改名 `error_img.avatar`（`/img/avatar_404.gif`，原 `friend_404.gif`），仅供作者卡 / 手机抽屉头像兜底；
+- 回滚：以上均为未提交的工作区变更，`git restore` 对应路径即可恢复。
+
 **版本号**
 
 - 根 `package.json` / `package-lock.json`、`themes/fomalhaut/package.json`、主题 README、启动横幅（`welcome.js`）与页脚徽章 title 一起升到 `1.0.5`；上游 Butterfly 版本仍走 `scripts/butterfly-version.js`（4.3.1）。
@@ -251,7 +259,7 @@
 
 **来源背景**：作者从 2022 年起用 Butterfly 4.3.1 搭建个人博客，三年间持续魔改，把散落在配置与主题里的大量改动逐步抽成独立文件；2026-10 做了一次完整的重构（内部代号「屎山重构」），把 2973 行的单文件 `fomal.js` 拆成模块、把配置里的 26 段内联样式与脚本抽成独立文件，最终整理为 **v1.0.0** 开源。
 
-> ⚠️ **示例数据说明**：仓库里的站点名（Demo）、域名（example.com）、头像、友链、文章、统计 ID 全部是占位示例；
+> ⚠️ **示例数据说明**：仓库里的站点名（Demo）、域名（example.com）、头像、文章、统计 ID 全部是占位示例；
 > 图片与字体走公共 CDN（jsDelivr / picsum.photos），不依赖任何私人服务，克隆后开箱即可运行。
 
 ---
@@ -582,7 +590,6 @@ npx hexo clean && npx hexo generate && npx gulp
 | `archive-page.js` | 归档页卡片改版行为层：只读 `.article-sort` 重排成统计条 + 年份跳转 + 可折叠年份章节 + 卡片栅格（三层守卫 + 幂等，降级不改排版） |
 | `pc-local-link.js` | 版权卡「文章链接」显示当前访问域名（而不是写死主域名） |
 | `right-menu-state-boot.js` | 侧栏「右键模式」按钮的状态同步 |
-| `ft-ad-extra.js` | 页脚友链补一个「广告位招租」（靠 `a[title="广告位招租"]` 存在才生效） |
 
 ### 7.4 `scripts/` —— 站点级 Hexo 插件（构建期跑）
 
@@ -735,8 +742,6 @@ aside:
     enable: true
     post_count: true
     last_push_date: true
-  card_friend_link:       # 友人帐侧栏卡（本站已隐藏）
-    enable: true
   card_newest_comment:    # 最新评论
     enable: false
 ```
@@ -999,18 +1004,15 @@ AI_PROXY_ALLOW_SUFFIXES=your-domain.com
 | 小游戏 / 动画 | `source/life/games/`、`source/box/animation/` | 外链演示 |
 | 天文星图 | `source/box/astronomy/voyager.html` | 独立 HTML，`skip_render` 不参与渲染 |
 
-友链页（`{% flink %}` 标签 / `type: link`）有三种样式，改 `flink_style: volantis`（可选 `butterfly` / `volantis` / `flexcard`）；本站已移除友人帐页，该配置为通用保留。
-不需要的页面：删掉对应目录，再去 `menu:` 里去掉菜单项。
+不需要的页面：删掉对应目录，再去 `menu:` 里去掉菜单项。（友链页 / `{% flink %}` 标签已于 2026-12-06 全站下线删除。）
 
 ### 8.12 页脚与页脚徽标
 
-页脚模板在 `themes/fomalhaut/layout/includes/footer.pug`，四块内容：
+页脚模板在 `themes/fomalhaut/layout/includes/footer.pug`，三块内容（原「推荐友链」头像格已随友链功能于 2026-12-06 全站下线删除）：
 
 1. **`格言` + `猜你想看`**（第 1–28 行）：文案与链接都直接写在 pug 里，改文字就改这里；
-2. **`推荐友链` 小头像格**（第 29–56 行）：硬编码的展示位，换成你自己的朋友即可（头像建议 100×100 以内）；
-   - `source/js/inject/ft-ad-extra.js` 会在末尾再补一个「广告位招租」凑成 4+4 两排；不想要就删掉那个文件与 `inject.bottom` 里的引用；
-3. **版权行 / 已运行天数 / 摸鱼徽章**（第 57–82 行）：文字来自 `_config.fomalhaut.yml` 的 `footer.owner` 与 `footer.custom_text`；
-4. **徽章列 `p#ghbdages`**（第 83–110 行）：一行小徽章，两种来源——
+2. **版权行 / 已运行天数 / 摸鱼徽章**：文字来自 `_config.fomalhaut.yml` 的 `footer.owner` 与 `footer.custom_text`；
+3. **徽章列 `p#ghbdages`**：一行小徽章，两种来源——
    - **本地 SVG**：放在 `source/assets/badge/`，用 `/assets/badge/xxx.svg` 引用（仓库自带 `Theme-Fomalhaut-6513df.svg`、`CDN-npmmirror.svg`（去掉原版投影的那一份）、`Fomalhaut-work.svg`、`Fomalhaut-rest.svg`）；
    - **shields.io 动态徽章**：`https://img.shields.io/badge/左侧文字-右侧文字-颜色.svg`，例如
      `https://img.shields.io/badge/Frame-Hexo-blue.svg`、`https://img.shields.io/badge/Hosted-Vercel-brightgreen.svg`；
@@ -1198,7 +1200,6 @@ npx hexo deploy            # 按 _config.yml 的 deploy 段推送
 | `gallery` | `{% gallery %}` … `{% endgallery %}` | 相册（带灯箱） |
 | `galleryGroup` | `{% galleryGroup '名称' '描述' '/链接' 封面图 %}` | 相册分组入口 |
 | `mermaid` | `{% mermaid %}graph LR; A-->B;{% endmermaid %}` | Mermaid 图表 |
-| `flink` | `{% flink %}` | 读取 `source/_data/link.yml` 渲染友人帐 |
 | `hideToggle` | `{% hideToggle 标题 %}内容{% endhideToggle %}` | 折叠块，另有 `hideInline` / `hideBlock` |
 | `inlineImg` | `{% inlineImg 图片链接 宽度 %}` | 行内小图 |
 
@@ -1276,7 +1277,7 @@ npx hexo clean && npx hexo generate && npx gulp
 - 本项目基于 [hexo-theme-butterfly](https://github.com/jerryc127/hexo-theme-butterfly)（Apache-2.0，作者 [Jerry](https://butterfly.js.org/)）二次开发，**继续沿用 Apache-2.0 协议**：仓库根目录的 `LICENSE` 覆盖整套站点、配置与文档，主题本体另见 `themes/fomalhaut/LICENSE`（保留上游许可证与版权声明）；
 - 部分美化思路参考了 Hexo 社区的公开方案（[akilar](https://akilar.top/)、[anzhiyu](https://blog.anheyu.com/) 等），在此致谢；
 - 示例图片来自 [picsum.photos](https://picsum.photos/)，字体来自 [jsDelivr](https://www.jsdelivr.com/) 上的 `@fontsource/*` 开源字体包（全部为 SIL OFL 许可）；
-- 站点里的示例数据（域名、邮箱、友链、统计 ID）均为占位内容，请替换为你自己的。
+- 站点里的示例数据（域名、邮箱、统计 ID）均为占位内容，请替换为你自己的。
 
 ---
 
